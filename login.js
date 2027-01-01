@@ -112,6 +112,8 @@ function css() {
   + '@media(max-width:820px){.w{flex-direction:column}.l{flex:none;max-width:none;padding:22px 24px 24px;gap:18px}.l svg{width:38px;height:38px}.l h1{font-size:' + (A.t.length > 2 ? 24 : 30) + 'px}.l h1 br{display:none}.l p{margin-top:4px;font-size:15px}.r{flex:1 0 auto;align-items:flex-start;padding:22px 16px 32px}.b{padding:28px 24px 26px;border-radius:24px}.t{padding-left:24px}}'
   + '@media(max-height:640px) and (min-width:821px){.r{align-items:flex-start}}';
 }
+/* 작업 창(dialog)이 맨 앞에 떠 있으면 그 안에 띄웁니다. 밖에 띄우면 눌리지 않습니다. */
+function top() { var a = []; try { a = document.querySelectorAll('dialog:modal'); } catch (e) {} return a.length ? a[a.length - 1] : document.body; }
 function paint(body, foot) {
   if (!host) {
     if (!document.getElementById('bomun-font')) {
@@ -121,7 +123,7 @@ function paint(body, foot) {
     }
     host = document.createElement('div'); host.setAttribute('role', 'dialog'); host.setAttribute('aria-modal', 'true'); host.setAttribute('aria-label', A.t.join(' ') + ' 로그인');
     root = host.attachShadow({ mode: 'open' });
-    document.body.appendChild(host); document.documentElement.classList.add('bomun-login-open');
+    top().appendChild(host); document.documentElement.classList.add('bomun-login-open');
     ['keydown', 'keyup', 'keypress'].forEach(function (k) { host.addEventListener(k, function (e) { e.stopPropagation(); }); });
   }
   root.innerHTML = '<style>' + css() + '</style><div class="w"><div class="l"><svg aria-hidden="true" width="46" height="46" viewBox="0 0 32 32">' + A.i + '</svg><div><h1>' + A.t.map(esc).join(' <br>') + '</h1><p>보문고등학교</p></div></div>'
