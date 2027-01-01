@@ -14,6 +14,8 @@ var HOME = (document.currentScript && document.currentScript.src || 'https://bom
    맨 앞 이름(예: 'grade')은 주소 bomunhs.github.io/grade 와 같게 영어 소문자로 적습니다.
    s 명단에 나오는 짧은 이름, on 사람을 추가할 때 처음부터 열어 줄 구분, t 로그인 화면의 큰 이름
    bg 왼쪽 색, key 버튼, ink 글자, sub 작은 글자, tint 판, line 밑줄, soft 왼쪽 작은 글자 */
+/* 교과. 교직원 명단에서 교과팀장을 고를 때 쓰고, 최성보와 교과협의록이 같은 이름을 씁니다. */
+var DEPTS = ['국어과', '수학과', '영어과', '사회과', '과학과', '예체능과', '생활교양과'];
 var box = '<rect width="32" height="32" rx="8" fill="#fff"/>';
 var APPS = {
   'grade': { s: '내신 조회', on: '교사 연구부', t: ['내신', '성적조회'], bg: '#047857', key: '#047857', ink: '#1C2B26', sub: '#566B63', tint: '#EEF6F2', line: '#B3D3C6', soft: '#DDF2EA',
@@ -226,7 +228,7 @@ function enter(d) {
     stuck(A.admin ? '관리자만 열 수 있습니다' : '이 프로그램은 쓸 수 없습니다', d.u.name + (A.admin ? ' 선생님은 관리자로 지정되어 있지 않습니다.' : ' 선생님 아이디에는 이 프로그램이 열려 있지 않습니다. 필요하시면 교육연구부에 말씀해 주세요.'), '다른 아이디로 로그인', function () { return logout(); });
   });
 }
-function renew(d) { return ask({ action: 'pass', token: d.t }).then(function (r) { return take(r, d); }); }
+function renew(d) { return ask({ action: 'pass', token: d.t, app: appId }).then(function (r) { return take(r, d); }); }
 
 /* ───────── 프로그램에서 쓰는 것 ───────── */
 var starting = null, renewing = null;
@@ -289,5 +291,5 @@ addEventListener('storage', function (e) {
   if (!e.newValue) { if (!host) location.reload(); } else if (loose && load()) location.reload();
 });
 
-window.BomunLogin = { start: start, pass: pass, logout: logout, changePin: changePin, menu: menu, ask: ask, token: function () { var d = load(); return d ? d.t : ''; }, apps: APPS };
+window.BomunLogin = { start: start, pass: pass, logout: logout, changePin: changePin, menu: menu, ask: ask, token: function () { var d = load(); return d ? d.t : ''; }, apps: APPS, depts: DEPTS };
 })();

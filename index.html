@@ -28,19 +28,19 @@ main{padding:32px clamp(16px,3vw,40px) 48px}
 .card{background:#fff;border:1px solid #D6DCE6;border-radius:12px}
 .wrap{margin-top:16px;overflow:auto;max-height:calc(100vh - 250px);min-height:280px}
 table{border-collapse:separate;border-spacing:0;width:100%}
-.roster{min-width:1290px}
+.roster{min-width:1190px}
 thead th{position:sticky;top:0;z-index:2;background:#fff;padding:14px 4px;font-size:14px;font-weight:600;border-bottom:1px solid #C3CCDA;white-space:nowrap}
 tbody th,tbody td{border-bottom:1px solid #E4E8EF;white-space:nowrap}tbody tr:last-child>*{border-bottom:0}tbody tr:hover>*{background:#F0F4FA}
-.col button{min-height:36px;padding:0 6px;border:0;border-radius:6px;background:none;font-size:14px;font-weight:600;white-space:nowrap}.col button:hover{background:#E3EAF6;text-decoration:underline;text-underline-offset:4px}.roster thead th.col{padding:5px 0}
+.col{width:62px}.col button{min-height:44px;padding:0 4px;border:0;border-radius:6px;background:none;font-size:14px;line-height:1.25;font-weight:600;white-space:normal;word-break:keep-all}.col button:hover{background:#E3EAF6;text-decoration:underline;text-underline-offset:4px}.roster thead th.col{padding:5px 0}
 .l{text-align:left!important}.mut{color:#515C70}
 tbody th{padding:6px 8px 6px 24px;font-size:17px;font-weight:600;text-align:left}thead th:first-child{padding-left:24px}
 .nm{min-height:40px;padding:0 6px;margin-left:-6px;border:0;border-radius:6px;background:none;font-weight:600}.nm:hover{text-decoration:underline;text-underline-offset:4px}
 .tag{display:inline-block;margin-left:4px;padding:2px 7px;border-radius:5px;background:#E3EAF6;color:#1F3F7A;font-size:13px;font-weight:600;vertical-align:2px}
-.kind{height:38px;padding:0 6px;border:1px solid transparent;border-radius:7px;background:transparent;font-size:15px;color:#515C70}.kind:hover,.kind:focus{border-color:#C3CCDA;background:#fff}
+.kind{height:38px;padding:0 6px;border:1px solid transparent;border-radius:7px;background:transparent;font-size:15px;color:#515C70}.kind:hover,.kind:focus{border-color:#C3CCDA;background:#fff}.kind.ld{color:#1F3F7A;font-weight:600}
 .ck{text-align:center;padding:2px 4px}.ck label{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;cursor:pointer}.ck input{width:23px;height:23px;margin:0;accent-color:#1F3F7A;cursor:pointer}
 .st{padding:0 8px 0 20px;font-size:15px;color:#515C70}.st.bad{color:#A83A10;font-weight:700}
 .rt{text-align:right;padding:3px 24px 3px 8px}thead .rt{padding-right:24px}
-.sm{height:38px;margin-left:6px;padding:0 12px;border:1px solid #C3CCDA;border-radius:7px;background:#fff;color:#1F3F7A;font-size:15px;font-weight:600}.sm.g{color:#515C70}.sm:hover{background:#E3EAF6}
+.sm{height:38px;margin-left:6px;padding:0 10px;border:1px solid #C3CCDA;border-radius:7px;background:#fff;color:#1F3F7A;font-size:15px;font-weight:600}.sm.g{color:#515C70}.sm:hover{background:#E3EAF6}
 .chg>*{background:#FBF6EA}
 .none{margin:0;padding:48px 24px;text-align:center;font-size:16px;color:#515C70}
 .back{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:#1F3F7A;font-size:16px;font-weight:600}.back:hover{text-decoration:underline}
@@ -52,9 +52,11 @@ tbody th{padding:6px 8px 6px 24px;font-size:17px;font-weight:600;text-align:left
 .who{width:100%;min-height:72px;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;border-bottom:1px solid #E4E8EF;background:#fff;text-align:left}.who:hover{background:#F0F4FA}.who[aria-pressed=true]{background:#E3EAF6}
 .who b{display:block;font-size:18px;font-weight:600}.who small{font-size:15px;color:#515C70}.who i{font-style:normal;font-size:26px;font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:#1F3F7A}
 .msg{flex:1 1 auto;padding:24px;border-radius:10px;background:#E9EFF9;font-size:17px;line-height:1.75;white-space:pre-line;user-select:text}
+.names{margin:0;padding:20px 24px;font-size:17px;line-height:2}
 .small{margin:16px 0 0;font-size:15px;line-height:1.6;color:#515C70}
 dialog{width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:28px;border:0;border-radius:18px;color:#172033;box-shadow:0 24px 60px rgba(23,32,51,.28)}dialog::backdrop{background:rgba(23,32,51,.45)}
 dialog h2{font-size:21px;line-height:1.4}dialog p{margin:10px 0 0;font-size:16px;line-height:1.65;color:#515C70}dialog label{display:block;margin:18px 0 6px;font-size:15px;font-weight:600}
+dialog h3{margin:22px 0 0;font-size:15px;font-weight:700}.adm small,.pick small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:#515C70}.pick{margin-top:16px;border:1px solid #D6DCE6;border-radius:10px;overflow:hidden}.pick label{display:flex;align-items:center;gap:12px;margin:0;padding:14px 16px;cursor:pointer}.pick label+label{border-top:1px solid #E4E8EF}.pick label span{flex:1}.pick b{font-size:16px;font-weight:600}.pick input[type=radio]{width:20px;height:20px;margin:0;accent-color:#1F3F7A}.pick .fix{width:96px;text-align:center;font-size:20px;font-weight:700;letter-spacing:.12em}.pick .fix:disabled{background:#F3F5F8;color:#8C98AD}#fw:empty{display:none}#fw{color:#A83A10}
 dialog .acts{margin-top:24px;justify-content:flex-end}.er{color:#A83A10!important;font-weight:500}.er:empty{display:none}
 .adm{margin-top:14px;border:1px solid #D6DCE6;border-radius:10px;overflow:hidden}.adm div{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:4px 8px 4px 16px;font-size:16px;font-weight:600}.adm div+div{border-top:1px solid #E4E8EF}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;max-width:calc(100vw - 32px);padding:14px 22px;border-radius:12px;background:#172033;color:#fff;font-size:16px;font-weight:500;box-shadow:0 12px 32px rgba(23,32,51,.28)}#toast:empty{display:none}
@@ -77,7 +79,7 @@ dialog .acts{margin-top:24px;justify-content:flex-end}.er{color:#A83A10!importan
 <div id="app"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="slips" aria-hidden="true"></div>
-<script src="login.js?v=3"></script>
+<script src="login.js?v=4"></script>
 <script>
 (function () {
 'use strict';
@@ -89,7 +91,7 @@ var KINDS = {};
 ['교사', '연구부', '직원'].forEach(function (k) { KINDS[k] = PROGRAMS.map(function (p) { return p[0]; }).filter(function (a) { return base(k, a); }); });
 function base(kind, a) { return L.apps[a].on.split(' ').indexOf(kind) >= 0; }
 var app = document.getElementById('app');
-var me = null, ticket = '', people = [], edits = {}, tab = '전체', find = '', made = null, at = 0, pasted = '', guard = false;
+var me = null, ticket = '', people = [], edits = {}, tab = '전체', find = '', made = null, at = 0, pasted = '', guard = false, opt = null;
 
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
 function $(id) { return document.getElementById(id); }
@@ -106,7 +108,7 @@ function call(action, x) {
       if (e.code !== 'ticket') throw e;
       return askPw(e.message).then(function () { return call(action, x); });
     });
-  }).then(function (r) { if (r.people) people = r.people; return r; });
+  }).then(function (r) { if (r.people) people = r.people; if (r.opt) opt = r.opt; return r; });
 }
 
 /* 작은 창 하나로 확인과 입력을 모두 합니다. run이 성공해야 닫힙니다. */
@@ -147,7 +149,7 @@ function gate(title, text, body, btn, under, run) {
     p.catch(function (x) { b.disabled = false; b.textContent = btn; $('er').textContent = x.message; });
   });
 }
-function opened(r) { ticket = r.ticket; people = r.people; roster(); }
+function opened(r) { ticket = r.ticket; people = r.people; opt = r.opt || null; roster(); }
 function enter() {
   gate('한 번 더 확인합니다', '모든 선생님의 핀번호를 새로 만들 수 있는 화면입니다.', '<label for="pw">관리 비밀번호</label><input id="pw" type="password" autocomplete="off">', '확인', '', function () {
     return L.ask({ action: 'admin.open', token: L.token(), pw: $('pw').value }).then(opened, function (e) { $('pw').value = ''; $('pw').focus(); throw e; });
@@ -169,7 +171,7 @@ function rescue() {
 }
 
 /* ───────── 교직원 명단 ───────── */
-var FIT = { '전체': function (p) { return !p.stopped; }, '교사': function (p) { return !p.stopped && p.kind === '교사'; }, '연구부': function (p) { return !p.stopped && p.kind === '연구부'; }, '직원': function (p) { return !p.stopped && p.kind === '직원'; }, '잠김': function (p) { return !p.stopped && p.locked; }, '사용 중지': function (p) { return p.stopped; } };
+var FIT = { '전체': function (p) { return !p.stopped; }, '교사': function (p) { return !p.stopped && p.kind === '교사'; }, '연구부': function (p) { return !p.stopped && p.kind === '연구부'; }, '직원': function (p) { return !p.stopped && p.kind === '직원'; }, '교과팀장': function (p) { return !p.stopped && !!now(p).lead; }, '잠김': function (p) { return !p.stopped && p.locked; }, '사용 중지': function (p) { return p.stopped; } };
 function now(p) { return Object.assign({}, p, edits[p.i]); }
 function when(t) { var d = new Date(t), y = new Date().getFullYear(); return (d.getFullYear() !== y ? d.getFullYear() + '. ' : '') + (d.getMonth() + 1) + '. ' + d.getDate() + '. 로그인'; }
 function shell(body) {
@@ -180,7 +182,7 @@ function roster() {
   made = null; guard = false;
   shell('<div class="top"><div><h1>교직원 명단</h1><p class="lead">칸을 체크하면 그 선생님이 해당 프로그램에 들어갈 수 있습니다. 프로그램 이름을 누르면 보이는 선생님을 한꺼번에 체크합니다.</p></div><div class="acts"><button class="line" id="set">관리 설정</button><button class="line" id="add">여러 명 한꺼번에 추가</button><button class="solid" id="save"></button></div></div>'
     + '<div class="bar"><input class="in" id="q" type="search" aria-label="이름 찾기" placeholder="이름 찾기" value="' + esc(find) + '"><div class="tabs" id="tabs"></div></div>'
-    + '<div class="card wrap"><table class="roster"><thead><tr><th class="l mut">이름 (아이디)</th><th class="l mut" style="padding-left:14px">구분</th>' + PROGRAMS.map(function (p) { return '<th class="col"><button data-all="' + p[0] + '" title="지금 보이는 선생님 모두 체크하거나 해제하기">' + p[1] + '</button></th>'; }).join('') + '<th class="l mut" style="padding-left:20px">로그인 상태</th><th class="rt mut">관리</th></tr></thead><tbody id="rows"></tbody></table><p class="none" id="none" hidden></p></div>');
+    + '<div class="card wrap"><table class="roster"><thead><tr><th class="l mut">이름 (아이디)</th><th class="l mut" style="padding-left:14px">구분</th><th class="l mut" style="padding-left:14px">교과팀장</th>' + PROGRAMS.map(function (p) { return '<th class="col"><button data-all="' + p[0] + '" title="지금 보이는 선생님 모두 체크하거나 해제하기">' + p[1] + '</button></th>'; }).join('') + '<th class="l mut" style="padding-left:20px">로그인 상태</th><th class="rt mut">관리</th></tr></thead><tbody id="rows"></tbody></table><p class="none" id="none" hidden></p></div>');
   $('q').oninput = function () { find = this.value; rows(); };
   $('add').onclick = function () { leave().then(adding, function () {}); };
   $('set').onclick = settings; $('save').onclick = save;
@@ -188,6 +190,7 @@ function roster() {
   $('rows').onchange = function (e) {
     var r = e.target.closest('tr'), p = people.find(function (x) { return x.i === r.dataset.i; }), n = now(p);
     if (e.target.dataset.a) { var a = e.target.dataset.a; edit(p, { apps: PROGRAMS.map(function (x) { return x[0]; }).filter(function (x) { return x === a ? e.target.checked : n.apps.indexOf(x) >= 0; }) }); }
+    else if (e.target.dataset.lead) return leadTo(p, e.target.value);
     else edit(p, { kind: e.target.value });
     r.classList.toggle('chg', !!edits[p.i]); head();
   };
@@ -205,8 +208,16 @@ function edit(p, x) {
   var d = Object.assign({}, edits[p.i], x), key = function (a) { return a.slice().sort().join(); };
   if (d.apps && key(d.apps) === key(p.apps)) delete d.apps;
   if (d.kind === p.kind) delete d.kind;
+  if (d.lead === (p.lead || '')) delete d.lead;
   if (d.name === p.name) delete d.name;
   if (Object.keys(d).length) edits[p.i] = d; else delete edits[p.i];
+}
+/* 교과팀장은 교과마다 한 분입니다. 새로 고르면 먼저 계시던 분은 빠집니다. */
+function leadTo(p, v) {
+  var was = v ? people.filter(function (x) { return x.i !== p.i && !x.stopped && now(x).lead === v; }) : [];
+  edit(p, { lead: v }); was.forEach(function (x) { edit(x, { lead: '' }); });
+  var y = app.querySelector('.wrap').scrollTop; rows(); app.querySelector('.wrap').scrollTop = y;
+  if (was.length) toast(v + ' 교과팀장을 ' + was.map(function (x) { return now(x).name; }).join(', ') + ' 선생님에서 ' + now(p).name + ' 선생님으로 바꿉니다. 저장을 눌러야 적용됩니다.');
 }
 function head() {
   var n = Object.keys(edits).length;
@@ -221,6 +232,7 @@ function rows() {
     var n = now(p), st = p.stopped ? '사용 중지' : p.locked ? '잠김' : p.temp ? '첫 핀번호 발급' : p.last ? when(p.last) : '아직 로그인 안 함';
     return '<tr data-i="' + p.i + '"' + (edits[p.i] ? ' class="chg"' : '') + '><th scope="row"><button class="nm" data-do="name" title="이름 고치기">' + esc(n.name) + '</button>' + (p.admin ? '<span class="tag">관리자</span>' : '') + '</th>'
       + '<td><select class="kind" aria-label="' + esc(n.name) + ' 구분">' + Object.keys(KINDS).map(function (k) { return '<option' + (k === n.kind ? ' selected' : '') + '>' + k + '</option>'; }).join('') + '</select></td>'
+      + '<td><select class="kind' + (n.lead ? ' ld' : '') + '" data-lead="1" aria-label="' + esc(n.name) + ' 교과팀장"' + (p.stopped ? ' disabled' : '') + '><option value="">아님</option>' + (n.lead && L.depts.indexOf(n.lead) < 0 ? [n.lead] : []).concat(L.depts).map(function (k) { return '<option' + (k === n.lead ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select></td>'
       + PROGRAMS.map(function (x) { return '<td class="ck"><label><input type="checkbox" data-a="' + x[0] + '" aria-label="' + esc(n.name) + ' ' + x[1] + '"' + (n.apps.indexOf(x[0]) >= 0 ? ' checked' : '') + (p.stopped ? ' disabled' : '') + '></label></td>'; }).join('')
       + '<td class="st' + (p.locked && !p.stopped ? ' bad' : '') + '">' + st + '</td><td class="rt">'
       + (p.stopped ? '<button class="sm" data-do="start">다시 사용</button><button class="sm g" data-do="remove">삭제</button>'
@@ -259,16 +271,33 @@ function act(what, p) {
 /* ───────── 관리 설정 ───────── */
 function settings() {
   var adm = people.filter(function (p) { return p.admin; });
-  ask({ title: '관리 설정', text: '담당자가 바뀌면 새 담당자를 관리자로 추가한 뒤, 전임자를 관리자에서 빼 주세요.', no: '닫기',
-    html: '<div class="adm">' + adm.map(function (p) { return '<div>' + esc(p.name) + '<button type="button" class="sm g" data-un="' + p.i + '">관리자에서 빼기</button></div>'; }).join('') + '</div><div class="acts" style="justify-content:flex-start;margin-top:12px"><button type="button" class="line" data-plus>관리자 추가</button><button type="button" class="line" data-pw>관리 비밀번호 바꾸기</button></div>',
+  ask({ title: '관리 설정', no: '닫기',
+    html: (opt ? '<div class="adm" style="margin-top:20px"><div><span>첫 핀번호<small>' + (opt.first ? '모두 ' + opt.first : '사람마다 무작위') + '</small></span><button type="button" class="sm" data-first>바꾸기</button></div></div><h3>관리자</h3>' : '') + '<div class="adm" style="margin-top:8px">' + adm.map(function (p) { return '<div>' + esc(p.name) + '<button type="button" class="sm g" data-un="' + p.i + '">관리자에서 빼기</button></div>'; }).join('') + '</div><div class="acts" style="justify-content:flex-start;margin-top:12px"><button type="button" class="line" data-plus>관리자 추가</button><button type="button" class="line" data-pw>관리 비밀번호 바꾸기</button></div><p>담당자가 바뀌면 새 담당자를 관리자로 추가한 뒤, 전임자를 관리자에서 빼 주세요.</p>',
     ready: function (d, end) {
       d.onclick = function (e) {
         var b = e.target.closest('button'); if (!b) return;
         if (b.dataset.un) { end(); var p = people.find(function (x) { return x.i === b.dataset.un; }), self = p.i === me.i; ask({ title: josa(p.name, '', '') + ' 선생님을 관리자에서 뺄까요?', text: self ? '본인입니다. 빼고 나면 이 화면을 다시 열 수 없습니다.' : '명단 관리 화면을 열 수 없게 됩니다. 다른 프로그램은 그대로 쓸 수 있습니다.', yes: '관리자에서 빼기', run: function () { return call('admin.do', { i: p.i, what: 'unadmin' }); } }).then(function () { if (self) { edits = {}; L.pass(true).then(function () { location.reload(); }); } else { rows(); settings(); } }).catch(quiet); }
+        if ('first' in b.dataset) { end(); firstPin(); }
         if ('plus' in b.dataset) { end(); plus(); }
         if ('pw' in b.dataset) { end(); newPw(); }
       };
     } }).catch(function () {});
+}
+/* 첫 핀번호를 사람마다 다르게 만들지, 모두 같은 번호로 할지 */
+function firstPin() {
+  ask({ title: '첫 핀번호', text: '선생님을 추가하거나 핀번호를 초기화할 때 드리는 번호입니다. 어느 쪽이든 처음 로그인하면 새 번호로 바꾸게 됩니다.', yes: '저장',
+    html: '<div class="pick"><label><input type="radio" name="fp" value="r"' + (opt.first ? '' : ' checked') + '><span><b>사람마다 무작위</b><small>한 분씩 번호를 전해 드립니다.</small></span></label>'
+      + '<label><input type="radio" name="fp" value="f"' + (opt.first ? ' checked' : '') + '><span><b>모두 같은 번호</b><small>안내문 하나로 모두에게 알릴 수 있습니다.</small></span><input class="in fix" id="fv" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="모두에게 드릴 번호" value="' + (opt.first || '0000') + '"></label></div>'
+      + '<p class="warn" id="fw"></p>',
+    ready: function (d) {
+      var f = d.querySelector('#fv'), w = d.querySelector('#fw'), on = function () { var x = d.querySelector('[name=fp]:checked').value === 'f'; f.disabled = !x; w.textContent = x ? '선생님이 번호를 바꾸기 전까지는 이름만 알면 누구나 그 아이디로 들어갈 수 있습니다. 나눠 드린 날 바로 로그인하시게 해 주세요. 관리자는 언제나 무작위입니다.' : ''; };
+      d.querySelector('.pick').onchange = on; f.oninput = function () { f.value = f.value.replace(/\D/g, ''); }; on();
+    },
+    run: function (d) {
+      var v = d.querySelector('[name=fp]:checked').value === 'f' ? d.querySelector('#fv').value : '';
+      if (d.querySelector('[name=fp]:checked').value === 'f' && !/^\d{4}$/.test(v)) throw new Error('숫자 4자리로 적어 주세요.');
+      return call('admin.opt', { first: v });
+    } }).then(function () { toast(opt.first ? '이제 첫 핀번호는 모두 ' + opt.first + '입니다. 이미 나눠 드린 번호는 그대로입니다.' : '이제 첫 핀번호는 사람마다 무작위입니다.'); settings(); }, function (e) { quiet(e); if (e.code === 'cancel') settings(); });
 }
 function plus() {
   var list = people.filter(function (p) { return !p.admin && !p.stopped; });
@@ -333,7 +362,21 @@ function adding() {
 function letter(p) {
   return p.name + ' 선생님, 안녕하세요.\n\n학교 프로그램의 로그인을 하나로 합쳐, 이제 어느 프로그램이든 같은 아이디와 핀번호로 들어가실 수 있습니다.\n\n아이디: ' + p.name + '\n첫 핀번호: ' + p.pin + '\n\n처음 로그인하시면 새 핀번호를 정하는 화면이 나옵니다. 숫자 4자리로 정해 주세요.\n\n사용하실 수 있는 프로그램: ' + names(p.apps) + '\n\n교육연구부 드림';
 }
+/* 모두 같은 번호일 때: 안내문 하나를 모두에게 보냅니다. 아이디에 과목이 붙은 분만 따로 적어 둡니다. */
+function letterAll(list) {
+  var odd = list.filter(function (p) { return /\(/.test(p.name); }).map(function (p) { return p.name; });
+  return '선생님, 안녕하세요.\n\n학교 프로그램의 로그인을 하나로 합쳐, 이제 어느 프로그램이든 같은 아이디와 핀번호로 들어가실 수 있습니다.\n\n아이디: 선생님 성함\n첫 핀번호: ' + list[0].pin + '\n\n처음 로그인하시면 새 핀번호를 정하는 화면이 나옵니다. 첫 핀번호는 모두 같으니 오늘 안에 로그인해서 바꿔 주세요.' + (odd.length ? '\n\n같은 성함이 있어 아이디가 다른 분: ' + odd.join(', ') : '') + '\n\n교육연구부 드림';
+}
+function issuedAll(list) {
+  made = list; guard = false;
+  shell('<div class="top"><div><h1>' + list.length + '명을 추가했습니다</h1><p class="lead">첫 핀번호는 모두 <b style="color:#172033">' + list[0].pin + '</b>입니다. 아래 안내문을 한꺼번에 보내시면 됩니다.</p></div><div class="acts"><button class="solid" id="ok">명단으로</button></div></div>'
+    + '<div class="two"><section class="card pad" style="flex:1 1 420px;min-width:0;gap:18px;align-self:flex-start"><h2>모두에게 보낼 안내문</h2><div class="msg" id="msg"></div><button class="solid" id="cp" style="min-height:52px;font-size:17px">안내문 복사</button></section><section class="card" style="flex:1 1 420px;min-width:0;overflow:hidden;align-self:flex-start"><h2 style="padding:22px 24px 14px;border-bottom:1px solid #C3CCDA">추가한 선생님</h2><p class="names">' + list.map(function (p) { return esc(p.name); }).join(', ') + '</p></section></div>');
+  $('msg').textContent = letterAll(list); $('ok').onclick = roster;
+  $('cp').onclick = function () { var b = this; navigator.clipboard.writeText(letterAll(list)).then(function () { b.textContent = '복사했습니다 (다시 복사)'; }, function () { var r = document.createRange(); r.selectNodeContents($('msg')); getSelection().removeAllRanges(); getSelection().addRange(r); toast('자동으로 복사하지 못했습니다. 선택된 글을 Ctrl+C로 복사해 주세요.'); }); };
+  scrollTo(0, 0);
+}
 function issued(list) {
+  if (list.length > 1 && opt && opt.first && list.every(function (p) { return p.pin === opt.first; })) return issuedAll(list);
   made = list; at = 0; guard = true;
   shell('<div class="top"><div><h1>' + (list.length > 1 ? list.length + '명의' : esc(list[0].name) + ' 선생님의') + ' 첫 핀번호를 만들었습니다</h1><p class="lead warn">이 화면을 나가면 첫 핀번호를 다시 볼 수 없습니다. 먼저 인쇄하거나, 엑셀로 받거나, 안내문을 보내세요.</p></div><div class="acts"><button class="line" id="pr">쪽지로 인쇄</button><button class="line" id="xl">엑셀로 받기</button><button class="solid" id="ok">다 나눠 드렸습니다</button></div></div>'
     + '<div class="two"><section class="card" style="flex:1 1 420px;min-width:0;overflow:hidden;align-self:flex-start"><h2 style="padding:22px 24px 14px;border-bottom:1px solid #C3CCDA">' + (list.length > 1 ? '선생님을 누르면 안내문이 바뀝니다' : '첫 핀번호') + '</h2><div id="who" style="max-height:640px;overflow:auto"></div></section><section class="card pad" style="flex:1 1 420px;min-width:0;gap:18px;align-self:flex-start"><div><h2 id="to"></h2><p class="lead" style="font-size:15px">핀번호가 들어 있으니 단체 메시지로 보내지 말고 한 분씩 보내세요.</p></div><div class="msg" id="msg"></div><button class="solid" id="cp" style="min-height:52px;font-size:17px"></button></section></div>');
