@@ -6,7 +6,7 @@
  */
 (function () {
 'use strict';
-var SERVER = window.BOMUN_LOGIN_SERVER || '';
+var SERVER = window.BOMUN_LOGIN_SERVER || 'https://script.google.com/macros/s/AKfycbykh3Y5o8I_6LZd9GwMnZe9VJeM_C1vbCx467FMkDlMrLwqZX-NkPbyjwvrbao8MYV1/exec';
 var HOME = (document.currentScript && document.currentScript.src || 'https://bomunhs.github.io/account/login.js').replace(/login\.js.*$/, '');
 
 /* ★ 프로그램을 새로 만들면 이 표에 한 줄만 넣으면 됩니다. ★
