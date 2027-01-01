@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>교직원 명단 관리</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F3F7A'/%3E%3Ccircle cx='16' cy='12.500' r='4.500' fill='%23fff'/%3E%3Cpath d='M7.500 25a8.500 7 0 0 1 17 0z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Pretendard;font-weight:45 930;font-display:swap;src:url(font.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#172033;background:#F3F5F8;word-break:keep-all;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1{margin:0;font-size:30px;line-height:1.3;font-weight:700;letter-spacing:-.02em}h2{margin:0;font-size:18px;font-weight:700}
+:focus-visible{outline:3px solid #9DB6DE;outline-offset:1px}
+header{background:#1F3F7A;color:#fff;padding:10px clamp(16px,3vw,40px);min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header b{font-size:20px;font-weight:700}
+#me{min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:#fff;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}#me:hover{background:#2C4F90}
+main{padding:32px clamp(16px,3vw,40px) 48px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}.lead{margin:6px 0 0;font-size:16px;line-height:1.6;color:#515C70}.warn{color:#A83A10;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.solid,.line{min-height:46px;padding:0 20px;border-radius:8px;font-size:16px;font-weight:600;white-space:nowrap}
+.solid{border:0;background:#1F3F7A;color:#fff}.solid:hover{background:#162E5A}.solid:disabled{background:#E4E8EF;color:#515C70;cursor:default}
+.line{border:1px solid #1F3F7A;background:#fff;color:#1F3F7A}.line:hover{background:#E3EAF6}
+.bar{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.in{height:46px;padding:0 14px;border:1px solid #8C98AD;border-radius:8px;background:#fff;font-size:16px;width:100%}.bar .in{width:220px;height:44px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{height:44px;padding:0 15px;border:1px solid #C3CCDA;border-radius:8px;background:#fff;font-size:15px;font-weight:600}.tabs button[aria-pressed=true]{background:#1F3F7A;border-color:#1F3F7A;color:#fff}
+.card{background:#fff;border:1px solid #D6DCE6;border-radius:12px}
+.wrap{margin-top:16px;overflow:auto;max-height:calc(100vh - 250px);min-height:280px}
+table{border-collapse:separate;border-spacing:0;width:100%}
+.roster{min-width:1290px}
+thead th{position:sticky;top:0;z-index:2;background:#fff;padding:14px 4px;font-size:14px;font-weight:600;border-bottom:1px solid #C3CCDA;white-space:nowrap}
+tbody th,tbody td{border-bottom:1px solid #E4E8EF;white-space:nowrap}tbody tr:last-child>*{border-bottom:0}tbody tr:hover>*{background:#F0F4FA}
+.col button{min-height:36px;padding:0 6px;border:0;border-radius:6px;background:none;font-size:14px;font-weight:600;white-space:nowrap}.col button:hover{background:#E3EAF6;text-decoration:underline;text-underline-offset:4px}.roster thead th.col{padding:5px 0}
+.l{text-align:left!important}.mut{color:#515C70}
+tbody th{padding:6px 8px 6px 24px;font-size:17px;font-weight:600;text-align:left}thead th:first-child{padding-left:24px}
+.nm{min-height:40px;padding:0 6px;margin-left:-6px;border:0;border-radius:6px;background:none;font-weight:600}.nm:hover{text-decoration:underline;text-underline-offset:4px}
+.tag{display:inline-block;margin-left:4px;padding:2px 7px;border-radius:5px;background:#E3EAF6;color:#1F3F7A;font-size:13px;font-weight:600;vertical-align:2px}
+.kind{height:38px;padding:0 6px;border:1px solid transparent;border-radius:7px;background:transparent;font-size:15px;color:#515C70}.kind:hover,.kind:focus{border-color:#C3CCDA;background:#fff}
+.ck{text-align:center;padding:2px 4px}.ck label{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;cursor:pointer}.ck input{width:23px;height:23px;margin:0;accent-color:#1F3F7A;cursor:pointer}
+.st{padding:0 8px 0 20px;font-size:15px;color:#515C70}.st.bad{color:#A83A10;font-weight:700}
+.rt{text-align:right;padding:3px 24px 3px 8px}thead .rt{padding-right:24px}
+.sm{height:38px;margin-left:6px;padding:0 12px;border:1px solid #C3CCDA;border-radius:7px;background:#fff;color:#1F3F7A;font-size:15px;font-weight:600}.sm.g{color:#515C70}.sm:hover{background:#E3EAF6}
+.chg>*{background:#FBF6EA}
+.none{margin:0;padding:48px 24px;text-align:center;font-size:16px;color:#515C70}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:#1F3F7A;font-size:16px;font-weight:600}.back:hover{text-decoration:underline}
+.two{margin-top:24px;display:flex;flex-wrap:wrap;align-items:stretch;gap:20px}
+.pad{padding:24px;display:flex;flex-direction:column;gap:12px}
+#paste{flex:1 1 auto;min-height:380px;width:100%;padding:16px;border:1px solid #8C98AD;border-radius:8px;resize:vertical;background:#fff;font-size:17px;line-height:2;tab-size:8}
+.chk th,.chk td{padding:13px 8px;font-size:16px;white-space:normal;line-height:1.5}.chk tbody th{padding-left:24px;font-size:17px}.chk .sk>*{color:#5F6A7E}.chk td:last-child{padding-right:24px}
+.ft{margin-top:auto;padding:18px 24px;border-top:1px solid #D6DCE6;background:#F7F9FC;border-radius:0 0 12px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.who{width:100%;min-height:72px;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;border-bottom:1px solid #E4E8EF;background:#fff;text-align:left}.who:hover{background:#F0F4FA}.who[aria-pressed=true]{background:#E3EAF6}
+.who b{display:block;font-size:18px;font-weight:600}.who small{font-size:15px;color:#515C70}.who i{font-style:normal;font-size:26px;font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:#1F3F7A}
+.msg{flex:1 1 auto;padding:24px;border-radius:10px;background:#E9EFF9;font-size:17px;line-height:1.75;white-space:pre-line;user-select:text}
+.small{margin:16px 0 0;font-size:15px;line-height:1.6;color:#515C70}
+dialog{width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:28px;border:0;border-radius:18px;color:#172033;box-shadow:0 24px 60px rgba(23,32,51,.28)}dialog::backdrop{background:rgba(23,32,51,.45)}
+dialog h2{font-size:21px;line-height:1.4}dialog p{margin:10px 0 0;font-size:16px;line-height:1.65;color:#515C70}dialog label{display:block;margin:18px 0 6px;font-size:15px;font-weight:600}
+dialog .acts{margin-top:24px;justify-content:flex-end}.er{color:#A83A10!important;font-weight:500}.er:empty{display:none}
+.adm{margin-top:14px;border:1px solid #D6DCE6;border-radius:10px;overflow:hidden}.adm div{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:4px 8px 4px 16px;font-size:16px;font-weight:600}.adm div+div{border-top:1px solid #E4E8EF}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;max-width:calc(100vw - 32px);padding:14px 22px;border-radius:12px;background:#172033;color:#fff;font-size:16px;font-weight:500;box-shadow:0 12px 32px rgba(23,32,51,.28)}#toast:empty{display:none}
+#slips{display:none}
+.gate{min-height:100vh;display:flex;flex-wrap:wrap;background:#fff}
+.gate .gl{flex:1 1 360px;max-width:640px;padding:48px 52px;background:#1F3F7A;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:28px}.gate h1{font-size:46px;line-height:1.28}.gate .gl p{margin:14px 0 0;font-size:17px;color:#D9E3F5}
+.gate .gr{flex:1.4 1 400px;padding:40px 24px;display:flex;align-items:center;justify-content:center}.gate form{width:100%;max-width:480px}
+.pan{padding:40px 40px 36px;background:#EFF2F8;border-radius:28px;color:#1C2538}.pan h2{font-size:26px;letter-spacing:-.02em}.pan .d{margin:8px 0 28px;font-size:16px;line-height:1.6;color:#545F78}
+.pan label{display:block;font-size:15px;font-weight:600;color:#545F78}.pan label:not(:first-of-type){margin-top:26px}
+.pan input{width:100%;height:54px;padding:0;border:0;border-bottom:2px solid #B9C4DB;border-radius:0;background:transparent;font-size:22px;font-weight:600;outline:0}.pan input:focus{border-color:#1F3F7A}.pan input::placeholder{color:#545F78;opacity:.8;font-weight:500}
+.pan .er{margin:16px 0 0;font-size:15px;line-height:1.55}.pan .end{margin-top:32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pill{height:58px;margin-left:auto;padding:0 30px;border:0;border-radius:29px;background:#1F3F7A;color:#fff;font-size:19px;font-weight:600}.pill:hover{background:#162E5A}.pill:disabled{opacity:.65}
+.gate .under{margin:16px 0 0 40px;font-size:15px;color:#545F78}.gate .under button{min-height:44px;padding:0;border:0;background:none;color:#1F3F7A;font-size:15px;font-weight:600}.gate .under button:hover{text-decoration:underline}
+@media(max-width:820px){h1{font-size:25px}main{padding-top:22px}.bar .in{width:100%}.wrap{max-height:none}.gate{display:block}.gate .gl{max-width:none;padding:22px 24px 24px;gap:16px}.gate .gl svg{width:38px;height:38px}.gate h1{font-size:30px}.gate h1 br{display:none}.gate .gl p{margin-top:4px;font-size:15px}.gate .gr{padding:22px 16px}.pan{padding:28px 24px 26px;border-radius:24px}.gate .under{margin-left:24px}header b{font-size:18px}thead th:first-child,tbody th:first-child{position:sticky;left:0;background:#fff;z-index:3}tbody th:first-child{z-index:1}tr.chg>th:first-child{background:#FBF6EA}}
+@media print{@page{size:A4;margin:12mm}body{background:#fff}body>*:not(#slips){display:none!important}#slips{display:grid;grid-template-columns:1fr 1fr}
+.slip{break-inside:avoid;height:53mm;padding:7mm 8mm;border:1px dashed #8C98AD;margin:0 -1px -1px 0;color:#000}.slip h3{margin:0;font-size:11pt;font-weight:600}.slip dl{margin:4mm 0 0;display:grid;grid-template-columns:22mm 1fr;gap:1.500mm 0;align-items:baseline;font-size:11pt}.slip dd{margin:0;font-size:16pt;font-weight:700}.slip dd+dt+dd{letter-spacing:.12em}.slip p{margin:4mm 0 0;font-size:9.500pt;line-height:1.5}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="slips" aria-hidden="true"></div>
+<script src="login.js"></script>
+<script>
+(function () {
+'use strict';
+var L = window.BomunLogin;
+// 프로그램 목록은 login.js의 표에서 가져옵니다. 교사에게 처음부터 열리는 것을 앞에 놓습니다.
+var PROGRAMS = Object.keys(L.apps).filter(function (k) { return L.apps[k].s; }).map(function (k) { return [k, L.apps[k].s]; });
+PROGRAMS = PROGRAMS.filter(function (p) { return base('교사', p[0]); }).concat(PROGRAMS.filter(function (p) { return !base('교사', p[0]); }));
+var KINDS = {};
+['교사', '연구부', '직원'].forEach(function (k) { KINDS[k] = PROGRAMS.map(function (p) { return p[0]; }).filter(function (a) { return base(k, a); }); });
+function base(kind, a) { return L.apps[a].on.split(' ').indexOf(kind) >= 0; }
+var app = document.getElementById('app');
+var me = null, ticket = '', people = [], edits = {}, tab = '전체', find = '', made = null, at = 0, pasted = '', guard = false;
+
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+function $(id) { return document.getElementById(id); }
+function names(a) { return PROGRAMS.filter(function (p) { return a.indexOf(p[0]) >= 0; }).map(function (p) { return p[1]; }).join(', ') || '없음'; }
+function josa(n, a, b) { var c = n.replace(/\(.*$/, '').slice(-1).charCodeAt(0); return n + (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? a : b); }
+var tt; function toast(t) { $('toast').textContent = t; clearTimeout(tt); tt = setTimeout(function () { $('toast').textContent = ''; }, 4000); }
+addEventListener('beforeunload', function (e) { if (guard || Object.keys(edits).length) { e.preventDefault(); e.returnValue = ''; } });
+
+/* 서버에 부탁하기. 관리 비밀번호를 확인한 지 오래됐으면 다시 묻고 이어서 합니다. */
+function call(action, x) {
+  return L.pass().then(function () {
+    return L.ask(Object.assign({ action: action, token: L.token(), ticket: ticket }, x)).catch(function (e) {
+      if (e.code === 'login') return L.pass(true).then(function () { return call(action, x); });
+      if (e.code !== 'ticket') throw e;
+      return askPw(e.message).then(function () { return call(action, x); });
+    });
+  }).then(function (r) { if (r.people) people = r.people; return r; });
+}
+
+/* 작은 창 하나로 확인과 입력을 모두 합니다. run이 성공해야 닫힙니다. */
+function ask(o) {
+  return new Promise(function (ok, no) {
+    var d = document.createElement('dialog');
+    d.innerHTML = '<form method="dialog"><h2>' + esc(o.title) + '</h2>' + (o.text ? '<p>' + esc(o.text) + '</p>' : '') + (o.html || '') + '<p class="er" role="alert"></p><div class="acts"><button class="line" type="button" data-x>' + esc(o.no || '취소') + '</button>' + (o.yes ? '<button class="solid" type="submit">' + esc(o.yes) + '</button>' : '') + '</div></form>';
+    document.body.appendChild(d);
+    var f = d.querySelector('form'), er = d.querySelector('.er'), b = f.querySelector('.solid'), done = false;
+    function end(v) { done = true; d.close(); d.remove(); ok(v); }
+    d.querySelector('[data-x]').onclick = function () { d.close(); };
+    d.addEventListener('close', function () { if (!done) { d.remove(); var e = new Error(''); e.code = 'cancel'; no(e); } });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); if (b && b.disabled) return;
+      er.textContent = ''; var p;
+      try { p = o.run ? o.run(d) : true; } catch (x) { er.textContent = x.message; return; }
+      if (!p || !p.then) return end(p);
+      var t = b.textContent; b.disabled = true; b.textContent = '처리하는 중';
+      p.then(end, function (x) { b.disabled = false; b.textContent = t; if (x.code !== 'cancel') er.textContent = x.message; });
+    });
+    d.showModal(); if (o.ready) o.ready(d, end);
+  });
+}
+function quiet(e) { if (e && e.code !== 'cancel') toast(e.message); }
+function askPw(text) {
+  return ask({ title: '관리 비밀번호 확인', text: text, yes: '확인', html: '<label for="dpw">관리 비밀번호</label><input class="in" id="dpw" type="password" autocomplete="off">',
+    run: function (d) { return L.ask({ action: 'admin.open', token: L.token(), pw: d.querySelector('#dpw').value }).then(function (r) { ticket = r.ticket; }); } });
+}
+
+/* ───────── 들어올 때 ───────── */
+function gate(title, text, body, btn, under, run) {
+  app.innerHTML = '<div class="gate"><div class="gl"><svg aria-hidden="true" width="46" height="46" viewBox="0 0 32 32">' + L.apps.account.i + '</svg><div><h1>교직원 <br>명단 관리</h1><p>보문고등학교</p></div></div><div class="gr"><form novalidate><div class="pan"><h2>' + title + '</h2><p class="d">' + text + '</p>' + body + '<p class="er" id="er" role="alert"></p><div class="end"><button class="pill" type="submit">' + btn + '</button></div></div>' + (under ? '<p class="under">' + under + '</p>' : '') + '</form></div></div>';
+  var f = app.querySelector('form'), b = f.querySelector('.pill'); var i = f.querySelector('input'); if (i) i.focus();
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); if (b.disabled) return; $('er').textContent = ''; var p;
+    try { p = run(); } catch (x) { $('er').textContent = x.message; return; }
+    b.disabled = true; b.textContent = '확인하는 중';
+    p.catch(function (x) { b.disabled = false; b.textContent = btn; $('er').textContent = x.message; });
+  });
+}
+function opened(r) { ticket = r.ticket; people = r.people; roster(); }
+function enter() {
+  gate('한 번 더 확인합니다', '모든 선생님의 핀번호를 새로 만들 수 있는 화면입니다.', '<label for="pw">관리 비밀번호</label><input id="pw" type="password" autocomplete="off">', '확인', '', function () {
+    return L.ask({ action: 'admin.open', token: L.token(), pw: $('pw').value }).then(opened, function (e) { $('pw').value = ''; $('pw').focus(); throw e; });
+  });
+}
+function setup() {
+  gate('처음 설정하기', '첫 관리자를 만듭니다. 설치 번호는 구글에서 설치할 때 나온 여덟 자리 숫자입니다.',
+    '<label for="sc">설치 번호</label><input id="sc" inputmode="numeric" maxlength="8" autocomplete="off"><label for="sn">관리자 이름</label><input id="sn" maxlength="20" autocomplete="off" placeholder="선생님 성함"><label for="sp">핀번호 (숫자 4자리)</label><input id="sp" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><label for="sa">관리 비밀번호 (8자 이상)</label><input id="sa" type="password" autocomplete="new-password"><label for="sb">관리 비밀번호 한 번 더</label><input id="sb" type="password" autocomplete="new-password">',
+    '시작하기', '관리 비밀번호는 명단을 고칠 때만 씁니다. 잊지 않도록 적어 두세요.', function () {
+      if ($('sa').value !== $('sb').value) throw new Error('관리 비밀번호 두 개가 서로 다릅니다.');
+      var pw = $('sa').value;
+      return L.ask({ action: 'setup', code: $('sc').value.trim(), name: $('sn').value, pin: $('sp').value, adminPw: pw, apps: PROGRAMS.map(function (p) { return p[0]; }) }).then(function () { location.reload(); });
+    });
+}
+function rescue() {
+  ask({ title: '관리자 핀번호 새로 받기', text: '관리자 본인이 잠겼거나 핀번호를 잊었을 때 씁니다.', yes: '새로 받기', html: '<label for="ri">관리자 이름</label><input class="in" id="ri" autocomplete="off"><label for="rp">관리 비밀번호</label><input class="in" id="rp" type="password" autocomplete="off">',
+    run: function (d) { return L.ask({ action: 'admin.rescue', id: d.querySelector('#ri').value, pw: d.querySelector('#rp').value }); } })
+  .then(function (r) { return ask({ title: '첫 핀번호: ' + r.pin, text: '이 번호로 로그인하면 새 핀번호를 정하는 화면이 나옵니다.', no: '닫기' }); }).catch(function () {});
+}
+
+/* ───────── 교직원 명단 ───────── */
+var FIT = { '전체': function (p) { return !p.stopped; }, '교사': function (p) { return !p.stopped && p.kind === '교사'; }, '연구부': function (p) { return !p.stopped && p.kind === '연구부'; }, '직원': function (p) { return !p.stopped && p.kind === '직원'; }, '잠김': function (p) { return !p.stopped && p.locked; }, '사용 중지': function (p) { return p.stopped; } };
+function now(p) { return Object.assign({}, p, edits[p.i]); }
+function when(t) { var d = new Date(t), y = new Date().getFullYear(); return (d.getFullYear() !== y ? d.getFullYear() + '. ' : '') + (d.getMonth() + 1) + '. ' + d.getDate() + '. 로그인'; }
+function shell(body) {
+  app.innerHTML = '<header><b>교직원 명단 관리</b><button id="me" aria-haspopup="menu">' + esc(me.name) + ' 선생님<svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header><main>' + body + '</main>';
+  $('me').onclick = function () { L.menu(this); };
+}
+function roster() {
+  made = null; guard = false;
+  shell('<div class="top"><div><h1>교직원 명단</h1><p class="lead">칸을 체크하면 그 선생님이 해당 프로그램에 들어갈 수 있습니다. 프로그램 이름을 누르면 보이는 선생님을 한꺼번에 체크합니다.</p></div><div class="acts"><button class="line" id="set">관리 설정</button><button class="line" id="add">여러 명 한꺼번에 추가</button><button class="solid" id="save"></button></div></div>'
+    + '<div class="bar"><input class="in" id="q" type="search" aria-label="이름 찾기" placeholder="이름 찾기" value="' + esc(find) + '"><div class="tabs" id="tabs"></div></div>'
+    + '<div class="card wrap"><table class="roster"><thead><tr><th class="l mut">이름 (아이디)</th><th class="l mut" style="padding-left:14px">구분</th>' + PROGRAMS.map(function (p) { return '<th class="col"><button data-all="' + p[0] + '" title="지금 보이는 선생님 모두 체크하거나 해제하기">' + p[1] + '</button></th>'; }).join('') + '<th class="l mut" style="padding-left:20px">로그인 상태</th><th class="rt mut">관리</th></tr></thead><tbody id="rows"></tbody></table><p class="none" id="none" hidden></p></div>');
+  $('q').oninput = function () { find = this.value; rows(); };
+  $('add').onclick = function () { leave().then(adding, function () {}); };
+  $('set').onclick = settings; $('save').onclick = save;
+  $('tabs').onclick = function (e) { var b = e.target.closest('button'); if (b) { tab = b.dataset.t; rows(); } };
+  $('rows').onchange = function (e) {
+    var r = e.target.closest('tr'), p = people.find(function (x) { return x.i === r.dataset.i; }), n = now(p);
+    if (e.target.dataset.a) { var a = e.target.dataset.a; edit(p, { apps: PROGRAMS.map(function (x) { return x[0]; }).filter(function (x) { return x === a ? e.target.checked : n.apps.indexOf(x) >= 0; }) }); }
+    else edit(p, { kind: e.target.value });
+    r.classList.toggle('chg', !!edits[p.i]); head();
+  };
+  app.querySelector('thead').onclick = function (e) {
+    var b = e.target.closest('[data-all]'); if (!b) return;
+    var a = b.dataset.all, list = shown().filter(function (p) { return !p.stopped; }), on = !list.every(function (p) { return now(p).apps.indexOf(a) >= 0; });
+    if (!list.length) return;
+    list.forEach(function (p) { var n = now(p).apps; edit(p, { apps: on ? n.filter(function (x) { return x !== a; }).concat(a) : n.filter(function (x) { return x !== a; }) }); });
+    rows(); toast(b.textContent + ': 보이는 ' + list.length + '명을 모두 ' + (on ? '체크했습니다.' : '해제했습니다.') + ' 저장을 눌러야 적용됩니다.');
+  };
+  $('rows').onclick = function (e) { var b = e.target.closest('button'); if (b) act(b.dataset.do, people.find(function (x) { return x.i === b.closest('tr').dataset.i; })); };
+  rows();
+}
+function edit(p, x) {
+  var d = Object.assign({}, edits[p.i], x), key = function (a) { return a.slice().sort().join(); };
+  if (d.apps && key(d.apps) === key(p.apps)) delete d.apps;
+  if (d.kind === p.kind) delete d.kind;
+  if (d.name === p.name) delete d.name;
+  if (Object.keys(d).length) edits[p.i] = d; else delete edits[p.i];
+}
+function head() {
+  var n = Object.keys(edits).length;
+  $('save').textContent = n ? '변경한 ' + n + '명 저장' : '저장'; $('save').disabled = !n;
+  $('tabs').innerHTML = Object.keys(FIT).map(function (t) { return '<button data-t="' + t + '" aria-pressed="' + (t === tab) + '">' + t + ' ' + people.filter(FIT[t]).length + '</button>'; }).join('');
+}
+function shown() { var q = find.replace(/\s/g, ''); return people.filter(function (p) { return FIT[tab](p) && now(p).name.indexOf(q) >= 0; }); }
+function rows() {
+  head();
+  var q = find.replace(/\s/g, ''), list = shown();
+  $('rows').innerHTML = list.map(function (p) {
+    var n = now(p), st = p.stopped ? '사용 중지' : p.locked ? '잠김' : p.temp ? '첫 핀번호 발급' : p.last ? when(p.last) : '아직 로그인 안 함';
+    return '<tr data-i="' + p.i + '"' + (edits[p.i] ? ' class="chg"' : '') + '><th scope="row"><button class="nm" data-do="name" title="이름 고치기">' + esc(n.name) + '</button>' + (p.admin ? '<span class="tag">관리자</span>' : '') + '</th>'
+      + '<td><select class="kind" aria-label="' + esc(n.name) + ' 구분">' + Object.keys(KINDS).map(function (k) { return '<option' + (k === n.kind ? ' selected' : '') + '>' + k + '</option>'; }).join('') + '</select></td>'
+      + PROGRAMS.map(function (x) { return '<td class="ck"><label><input type="checkbox" data-a="' + x[0] + '" aria-label="' + esc(n.name) + ' ' + x[1] + '"' + (n.apps.indexOf(x[0]) >= 0 ? ' checked' : '') + (p.stopped ? ' disabled' : '') + '></label></td>'; }).join('')
+      + '<td class="st' + (p.locked && !p.stopped ? ' bad' : '') + '">' + st + '</td><td class="rt">'
+      + (p.stopped ? '<button class="sm" data-do="start">다시 사용</button><button class="sm g" data-do="remove">삭제</button>'
+        : (p.locked ? '<button class="sm" data-do="unlock">잠김 풀기</button>' : '') + '<button class="sm' + (p.locked ? ' g' : '') + '" data-do="pin">핀번호 초기화</button><button class="sm g" data-do="stop">사용 중지</button>') + '</td></tr>';
+  }).join('');
+  $('none').hidden = !!list.length;
+  $('none').textContent = q ? '찾는 이름이 없습니다.' : tab === '잠김' ? '잠긴 선생님이 없습니다.' : '해당하는 선생님이 없습니다.';
+}
+function save() {
+  var b = $('save'), list = Object.keys(edits).map(function (i) { return Object.assign({ i: i }, edits[i]); });
+  b.disabled = true; b.textContent = '저장하는 중';
+  call('admin.save', { edits: list }).then(function () { edits = {}; rows(); toast(list.length + '명의 변경 내용을 저장했습니다.'); }, function (e) { head(); quiet(e); });
+}
+function leave() {
+  if (!Object.keys(edits).length) return Promise.resolve();
+  return ask({ title: '저장하지 않은 변경이 있습니다', text: '저장하지 않고 넘어가면 바꾼 내용이 사라집니다.', yes: '저장하지 않고 넘어가기', run: function () { edits = {}; return true; } });
+}
+function act(what, p) {
+  var n = p.name, go = function (w) { return call('admin.do', { i: p.i, what: w || what }); }, o;
+  if (what === 'name') {
+    return ask({ title: '이름 고치기', text: '이름이 곧 아이디입니다. 고친 뒤에는 새 이름으로 로그인합니다.', yes: '고치기', html: '<label for="dn">이름</label><input class="in" id="dn" maxlength="20" autocomplete="off" value="' + esc(now(p).name) + '">',
+      run: function (d) { var v = d.querySelector('#dn').value.replace(/\s/g, ''); if (v === p.name) return true; return call('admin.save', { edits: [{ i: p.i, name: v }] }); } }).then(function () { rows(); }).catch(quiet);
+  }
+  if (what === 'unlock') return go().then(function () { rows(); toast(josa(n, '', '') + ' 선생님의 잠김을 풀었습니다. 쓰시던 핀번호는 그대로입니다.'); }, quiet);
+  if (what === 'pin' || what === 'start') o = { title: what === 'pin' ? n + ' 선생님의 핀번호를 새로 만들까요?' : n + ' 선생님이 다시 쓰시게 할까요?', text: what === 'pin' ? '지금 핀번호는 쓸 수 없게 되고, 로그인되어 있던 컴퓨터도 모두 로그아웃됩니다.' : '첫 핀번호를 새로 만들어 드립니다.', yes: '첫 핀번호 만들기' };
+  if (what === 'stop') o = { title: n + ' 선생님의 아이디를 중지할까요?', text: '어느 프로그램에도 들어갈 수 없게 됩니다. 명단에는 남아 있어 언제든 다시 쓰게 할 수 있습니다.', yes: '사용 중지' };
+  if (what === 'remove') o = { title: n + ' 선생님을 명단에서 삭제할까요?', text: '삭제하면 되돌릴 수 없습니다. 각 프로그램에 적어 둔 자료는 지워지지 않습니다.', yes: '삭제' };
+  var next = Object.assign({ run: function () { return go(); } }, o);
+  return (what === 'pin' || what === 'start' ? leave() : Promise.resolve()).then(function () { return ask(next); }).then(function (r) {
+    delete edits[p.i];
+    if (r.made) return issued(r.made);
+    rows(); toast(what === 'stop' ? n + ' 선생님의 아이디를 중지했습니다.' : n + ' 선생님을 삭제했습니다.');
+  }).catch(quiet);
+}
+
+/* ───────── 관리 설정 ───────── */
+function settings() {
+  var adm = people.filter(function (p) { return p.admin; });
+  ask({ title: '관리 설정', text: '담당자가 바뀌면 새 담당자를 관리자로 추가한 뒤, 전임자를 관리자에서 빼 주세요.', no: '닫기',
+    html: '<div class="adm">' + adm.map(function (p) { return '<div>' + esc(p.name) + '<button type="button" class="sm g" data-un="' + p.i + '">관리자에서 빼기</button></div>'; }).join('') + '</div><div class="acts" style="justify-content:flex-start;margin-top:12px"><button type="button" class="line" data-plus>관리자 추가</button><button type="button" class="line" data-pw>관리 비밀번호 바꾸기</button></div>',
+    ready: function (d, end) {
+      d.onclick = function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.un) { end(); var p = people.find(function (x) { return x.i === b.dataset.un; }), self = p.i === me.i; ask({ title: josa(p.name, '', '') + ' 선생님을 관리자에서 뺄까요?', text: self ? '본인입니다. 빼고 나면 이 화면을 다시 열 수 없습니다.' : '명단 관리 화면을 열 수 없게 됩니다. 다른 프로그램은 그대로 쓸 수 있습니다.', yes: '관리자에서 빼기', run: function () { return call('admin.do', { i: p.i, what: 'unadmin' }); } }).then(function () { if (self) { edits = {}; L.pass(true).then(function () { location.reload(); }); } else { rows(); settings(); } }).catch(quiet); }
+        if ('plus' in b.dataset) { end(); plus(); }
+        if ('pw' in b.dataset) { end(); newPw(); }
+      };
+    } }).catch(function () {});
+}
+function plus() {
+  var list = people.filter(function (p) { return !p.admin && !p.stopped; });
+  ask({ title: '관리자 추가', text: '명단을 고치고 핀번호를 새로 만들 수 있게 됩니다. 관리 비밀번호는 따로 알려 드려야 합니다.', yes: '관리자로 추가', html: '<label for="ds">선생님</label><select class="in" id="ds"><option value="">고르세요</option>' + list.map(function (p) { return '<option value="' + p.i + '">' + esc(p.name) + '</option>'; }).join('') + '</select>',
+    run: function (d) { var i = d.querySelector('#ds').value; if (!i) throw new Error('선생님을 골라 주세요.'); return call('admin.do', { i: i, what: 'admin' }); } }).then(function () { rows(); toast('관리자로 추가했습니다.'); }).catch(quiet);
+}
+function newPw() {
+  ask({ title: '관리 비밀번호 바꾸기', yes: '바꾸기', html: '<label for="o1">지금 비밀번호</label><input class="in" id="o1" type="password" autocomplete="off"><label for="o2">새 비밀번호 (8자 이상)</label><input class="in" id="o2" type="password" autocomplete="new-password"><label for="o3">새 비밀번호 한 번 더</label><input class="in" id="o3" type="password" autocomplete="new-password">',
+    run: function (d) { var v = function (i) { return d.querySelector(i).value; }; if (v('#o2') !== v('#o3')) throw new Error('새 비밀번호 두 개가 서로 다릅니다.'); return call('admin.pw', { old: v('#o1'), pw: v('#o2') }); } }).then(function () { toast('관리 비밀번호를 바꿨습니다.'); }).catch(quiet);
+}
+
+/* ───────── 여러 명 한꺼번에 추가 ───────── */
+function parse(text) {
+  var have = {}, seen = {}, out = [];
+  people.forEach(function (p) { have[p.name] = p; });
+  text.split(/\r?\n/).forEach(function (line) {
+    if (!line.trim()) return;
+    var c = (line.indexOf('\t') >= 0 ? line.split('\t') : line.trim().split(/[\s,]+/)).map(function (x) { return x.replace(/\s+/g, ''); });
+    if (!c[0] || /^(이름|성명|성함|아이디)$/.test(c[0])) return;
+    var g = c[1] || '', k = /연구부/.test(g) ? '연구부' : /직원|행정|공무|실무/.test(g) ? '직원' : '교사';
+    out.push({ base: c[0].normalize('NFC'), kind: k, odd: g && !/연구부|직원|행정|공무|실무|교사|교원/.test(g) ? g : '', sub: (c[2] || '').replace(/[^가-힣A-Za-z0-9]/g, '') });
+  });
+  out.forEach(function (r) { seen[r.base] = (seen[r.base] || 0) + 1; });
+  var used = {};
+  out.forEach(function (r) {
+    r.name = r.base; r.note = '새로 추가'; r.ok = true;
+    var twin = people.filter(function (p) { return p.name.indexOf(r.base + '(') === 0; })[0];
+    if (seen[r.base] > 1 && r.sub) { r.name = r.base + '(' + r.sub + ')'; r.note = '같은 이름이라 과목을 붙였습니다'; r.hot = true; }
+    if (!/^[가-힣A-Za-z0-9().·-]{2,20}$/.test(r.name)) { r.ok = false; r.hot = true; r.note = '이름을 확인해 주세요'; }
+    else if (have[r.name]) { r.ok = false; r.skip = true; r.note = '이미 있어 건너뜁니다'; }
+    else if (used[r.name]) { r.ok = false; r.hot = true; r.note = '같은 이름이 또 있습니다. 셋째 칸에 과목을 적어 주세요'; }
+    else if (seen[r.base] > 1 && !r.sub) { r.ok = false; r.hot = true; r.note = '같은 이름이 또 있습니다. 셋째 칸에 과목을 적어 주세요'; }
+    else if (twin && r.name === r.base) { r.ok = false; r.hot = true; r.note = '명단에 ' + twin.name + ' 선생님이 있습니다. 다른 분이면 ' + r.base + '(과목)으로 적어 주세요'; }
+    else if (r.odd) { r.hot = true; r.note = "'" + r.odd + "'은(는) 모르는 구분이라 교사로 넣습니다"; }
+    used[r.name] = 1;
+  });
+  return out;
+}
+function adding() {
+  shell('<button class="back" id="bk">← 교직원 명단</button><h1 style="margin-top:4px">여러 명 한꺼번에 추가</h1><p class="lead">엑셀이나 구글 시트에서 이름과 구분을 복사해 왼쪽 칸에 붙여 넣으세요. 같은 이름이 있으면 셋째 칸에 과목을 적습니다.</p>'
+    + '<div class="two"><section class="card pad" style="flex:1 1 320px"><label for="paste" style="font-size:18px;font-weight:700">붙여 넣는 칸</label><textarea id="paste" spellcheck="false" placeholder="강서윤&#9;교사&#10;권도윤&#9;연구부&#10;김민지&#9;교사&#9;영어&#10;남시우&#9;직원">' + esc(pasted) + '</textarea><div class="mut" style="font-size:15px;line-height:1.6">구분은 교사, 연구부, 직원 가운데 하나입니다. 비어 있으면 교사로 넣습니다.</div></section>'
+    + '<section class="card" style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column"><div style="padding:24px 24px 10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><h2>추가하기 전에 확인하세요</h2><div id="cnt" class="mut"></div></div><div style="overflow-x:auto;min-height:200px"><table class="chk" style="min-width:600px"><thead><tr><th class="l mut" style="width:22%">아이디</th><th class="l mut" style="width:13%;padding-left:8px">구분</th><th class="l mut" style="width:35%;padding-left:8px">쓸 수 있는 프로그램</th><th class="l mut" style="padding-left:8px">확인</th></tr></thead><tbody id="chk"></tbody></table><p class="none" id="emp">왼쪽 칸에 이름을 붙여 넣으면 여기에 나타납니다.</p></div><div class="ft"><div class="mut" style="font-size:15px">프로그램은 추가한 뒤 명단에서 바꿀 수 있습니다.</div><button class="solid" id="mk" style="min-height:50px;padding:0 24px;font-size:17px"></button></div></section></div>');
+  $('bk').onclick = function () { pasted = ''; roster(); };
+  var list = [];
+  function draw() {
+    pasted = $('paste').value; list = parse(pasted);
+    var ok = list.filter(function (r) { return r.ok; }), sk = list.filter(function (r) { return r.skip; }).length, bad = list.length - ok.length - sk;
+    $('cnt').innerHTML = list.length ? '새로 추가 <b style="color:#172033">' + ok.length + '명</b>' + (sk ? ', 이미 있음 <b style="color:#172033">' + sk + '명</b>' : '') + (bad ? ', <b class="warn">고칠 것 ' + bad + '명</b>' : '') : '';
+    $('emp').hidden = !!list.length;
+    $('chk').innerHTML = list.map(function (r) { return '<tr' + (r.skip ? ' class="sk"' : '') + '><th scope="row">' + esc(r.name) + '</th><td>' + r.kind + '</td><td style="font-size:15px">' + (r.skip ? '지금 설정 그대로' : names(KINDS[r.kind])) + '</td><td style="font-size:15px"' + (r.hot ? ' class="warn"' : '') + '>' + esc(r.note) + '</td></tr>'; }).join('');
+    $('mk').textContent = ok.length ? ok.length + '명 추가하고 첫 핀번호 만들기' : '추가할 선생님이 없습니다'; $('mk').disabled = !ok.length;
+  }
+  $('paste').oninput = draw; $('paste').focus(); draw();
+  $('mk').onclick = function () {
+    var b = this, ok = list.filter(function (r) { return r.ok; }).map(function (r) { return { name: r.name, kind: r.kind, apps: KINDS[r.kind] }; });
+    b.disabled = true; b.textContent = '첫 핀번호를 만드는 중';
+    call('admin.add', { people: ok }).then(function (r) { pasted = ''; issued(r.made); }, function (e) { draw(); quiet(e); });
+  };
+}
+
+/* ───────── 첫 핀번호 나눠 주기 ───────── */
+function letter(p) {
+  return p.name + ' 선생님, 안녕하세요.\n\n학교 프로그램의 로그인을 하나로 합쳐, 이제 어느 프로그램이든 같은 아이디와 핀번호로 들어가실 수 있습니다.\n\n아이디: ' + p.name + '\n첫 핀번호: ' + p.pin + '\n\n처음 로그인하시면 새 핀번호를 정하는 화면이 나옵니다. 숫자 4자리로 정해 주세요.\n\n사용하실 수 있는 프로그램: ' + names(p.apps) + '\n\n교육연구부 드림';
+}
+function issued(list) {
+  made = list; at = 0; guard = true;
+  shell('<div class="top"><div><h1>' + (list.length > 1 ? list.length + '명의' : esc(list[0].name) + ' 선생님의') + ' 첫 핀번호를 만들었습니다</h1><p class="lead warn">이 화면을 나가면 첫 핀번호를 다시 볼 수 없습니다. 먼저 인쇄하거나, 엑셀로 받거나, 안내문을 보내세요.</p></div><div class="acts"><button class="line" id="pr">쪽지로 인쇄</button><button class="line" id="xl">엑셀로 받기</button><button class="solid" id="ok">다 나눠 드렸습니다</button></div></div>'
+    + '<div class="two"><section class="card" style="flex:1 1 420px;min-width:0;overflow:hidden;align-self:flex-start"><h2 style="padding:22px 24px 14px;border-bottom:1px solid #C3CCDA">' + (list.length > 1 ? '선생님을 누르면 안내문이 바뀝니다' : '첫 핀번호') + '</h2><div id="who" style="max-height:640px;overflow:auto"></div></section><section class="card pad" style="flex:1 1 420px;min-width:0;gap:18px;align-self:flex-start"><div><h2 id="to"></h2><p class="lead" style="font-size:15px">핀번호가 들어 있으니 단체 메시지로 보내지 말고 한 분씩 보내세요.</p></div><div class="msg" id="msg"></div><button class="solid" id="cp" style="min-height:52px;font-size:17px"></button></section></div>');
+  function draw() {
+    $('who').innerHTML = made.map(function (p, i) { return '<button class="who" data-n="' + i + '" aria-pressed="' + (i === at) + '"><span><b>' + esc(p.name) + '</b><small>' + (p.sent ? '안내문 복사함' : '아직 복사 안 함') + '</small></span><i>' + p.pin + '</i></button>'; }).join('');
+    $('to').textContent = made[at].name + ' 선생님께 보낼 안내문'; $('msg').textContent = letter(made[at]); $('cp').textContent = made[at].sent ? '복사했습니다 (다시 복사)' : '안내문 복사';
+  }
+  $('who').onclick = function (e) { var b = e.target.closest('button'); if (b) { at = +b.dataset.n; var y = $('who').scrollTop; draw(); $('who').scrollTop = y; } };
+  $('cp').onclick = function () { navigator.clipboard.writeText(letter(made[at])).then(function () { made[at].sent = 1; draw(); }, function () { var r = document.createRange(); r.selectNodeContents($('msg')); getSelection().removeAllRanges(); getSelection().addRange(r); toast('자동으로 복사하지 못했습니다. 선택된 글을 Ctrl+C로 복사해 주세요.'); }); };
+  $('pr').onclick = function () {
+    $('slips').innerHTML = made.map(function (p) { return '<div class="slip"><h3>보문고 웹 프로그램 로그인 안내</h3><dl><dt>아이디</dt><dd>' + esc(p.name) + '</dd><dt>첫 핀번호</dt><dd>' + p.pin + '</dd></dl><p>처음 로그인하시면 새 핀번호를 정하는 화면이 나옵니다.<br>모든 프로그램에서 같은 아이디와 핀번호를 씁니다.</p></div>'; }).join('');
+    window.print();
+  };
+  $('xl').onclick = function () {
+    var csv = '\ufeff아이디,첫 핀번호,쓸 수 있는 프로그램\r\n' + made.map(function (p) { return [p.name, p.pin, '"' + names(p.apps) + '"'].join(','); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = '첫 핀번호 ' + new Date().toLocaleDateString('sv').slice(5) + '.csv'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    toast('엑셀로 열 수 있는 파일을 받았습니다. 다 나눠 드린 뒤에는 지워 주세요.');
+  };
+  $('ok').onclick = function () { ask({ title: '첫 핀번호를 모두 나눠 드렸나요?', text: '명단으로 돌아가면 이 번호들은 다시 볼 수 없습니다.', yes: '명단으로', no: '더 보기' }).then(function () { $('slips').innerHTML = ''; roster(); }).catch(function () {}); };
+  draw(); scrollTo(0, 0);
+}
+
+/* ───────── 시작 ───────── */
+function begin() {
+  return L.start('account', { links: [{ text: '관리자 핀번호를 잊었어요', onClick: rescue }] }).then(function (u) { me = u; enter(); });
+}
+if (L.token()) begin();
+else L.ask({ action: 'hello' }).then(function (r) { if (r.ready) begin(); else setup(); }, function (e) {
+  gate('연결하지 못했습니다', esc(e.message), '', '다시 해 보기', '', function () { location.reload(); return new Promise(function () {}); });
+});
+})();
+</script>
+</body>
+</html>
