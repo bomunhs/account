@@ -231,14 +231,14 @@ function enter(d) {
 function renew(d) { return ask({ action: 'pass', token: d.t, app: appId }).then(function (r) { return take(r, d); }); }
 
 /* ───────── 프로그램에서 쓰는 것 ───────── */
-var starting = null, renewing = null;
+var starting = null, renewing = null, meId = '';
 
 /** 로그인되어 있으면 바로, 아니면 로그인 화면을 거쳐 { i, name, kind, apps, admin }를 돌려줍니다. */
 function start(app, o) {
   if (!APPS[app]) throw new Error('모르는 프로그램: ' + app);
   appId = app; A = APPS[app]; opt = o || {};
   if (!document.body) return new Promise(function (ok) { document.addEventListener('DOMContentLoaded', function () { ok(start(app, o)); }); });
-  return starting = check();
+  return starting = check().then(function (u) { meId = u.i; return u; });
 }
 function check() {
   var d = load();
@@ -250,13 +250,22 @@ function check() {
     return new Promise(function (ok) { stuck('연결하지 못했습니다', x.message, '다시 해 보기', function () { ok(check()); return new Promise(function () {}); }); });
   });
 }
+/* 쓰는 중에 로그인이 끊겼을 때. 다른 분이 로그인하면 앞사람이 보던 화면을 이어서 쓰지 않도록 새로 엽니다. */
+function back() {
+  return login('다시 로그인해 주세요. 하던 작업은 그대로 있습니다.', true).then(function (n) {
+    if (meId && n.u.i !== meId) { location.reload(); return new Promise(function () {}); }
+    enter(n); return n;
+  });
+}
 /** 프로그램 서버에 보낼 통과증입니다. 시간이 지났으면 새로 받고, 로그인이 끊겼으면 로그인 화면을 띄웁니다. */
 function pass(fresh) {
   var d = load();
+  // 같은 컴퓨터의 다른 탭에서 다른 분이 로그인했으면, 앞사람 화면에서 그분 이름으로 저장되지 않도록 새로 엽니다.
+  if (d && d.u && meId && d.u.i !== meId) { location.reload(); return new Promise(function () {}); }
   if (d && d.p && !fresh && d.end - Date.now() > 6e4) return Promise.resolve(d.p);
   if (renewing) return renewing;
-  renewing = (d ? renew(d).catch(function (x) { if (x.code !== 'login' && x.code !== 'temp') throw x; wipe(); return login('다시 로그인해 주세요. 하던 작업은 그대로 있습니다.', true).then(function (n) { enter(n); return n; }); })
-    : login('다시 로그인해 주세요. 하던 작업은 그대로 있습니다.', true).then(function (n) { enter(n); return n; }))
+  renewing = (d ? renew(d).catch(function (x) { if (x.code !== 'login' && x.code !== 'temp') throw x; wipe(); return back(); })
+    : back())
     .then(function (n) { return n.p; }).finally(function () { renewing = null; });
   return renewing;
 }
