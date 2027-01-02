@@ -15,6 +15,7 @@ var HOME = (document.currentScript && document.currentScript.src || 'https://bom
    s 명단에 나오는 이름, t 로그인 화면의 큰 이름
    on 선생님을 등록할 때 처음부터 켜 둘 구분. 교직원 명단의 [설정]에서 바꾼 뒤에는 그쪽을 따릅니다
    bg 왼쪽 색, key 버튼, ink 글자, sub 작은 글자, tint 판, line 밑줄, soft 왼쪽 작은 글자
+   bgs 왼쪽을 여러 색으로 나눌 때만 적는 무늬(바로가기 카드는 bg만 쓴다)
    fg 왼쪽 색이 밝을 때 그 위에 쓰는 큰 글자색(없으면 흰색)
    lead 교과팀장만 쓰는 프로그램. 명단에서 따로 켜지 않고 교과팀장으로 지정하면 켜집니다
    all 로그인만 하면 누구나 쓰는 프로그램. 명단의 체크 칸에는 나오지 않습니다 */
@@ -40,8 +41,9 @@ var APPS = {
     i: box + '<path d="m9 16.500 5 5 9.500-11" fill="none" stroke="#446867" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/>' },
   'sunshine': { s: '친목회', on: '교사 연구부 직원', t: ['보문고 친목회'], bg: '#2E70BE', key: '#2E70BE', ink: '#1C2A3A', sub: '#52647A', tint: '#EFF5FB', line: '#B5CCE6', soft: '#E6F0FB',
     i: box + '<path d="M7 11.500h18V23a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 7 23z" fill="#9CC3EA"/><path d="m7 11.500 9 6.500 9-6.500a1.500 1.500 0 0 0-1.500-1.500h-15A1.500 1.500 0 0 0 7 11.500z" fill="#2E70BE"/>' },
-  'exam': { s: '정기시험 운영 관리', on: '연구부', t: ['정기시험', '운영 관리'], bg: '#2B3648', key: '#2B3648', ink: '#1C2431', sub: '#566072', tint: '#F1F3F6', line: '#BFC7D3', soft: '#DEE3EB',
-    i: box + '<path d="M7.200 12.500h6.300v7H7.200zM18.500 7.500h6.300v6.300h-6.300zM18.500 18.200h6.300v6.300h-6.300zM13.500 16H16M18.500 10.700H16v10.600h2.500" fill="none" stroke="#2B3648" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"/>' },
+  'exam': { s: '정기시험 운영 관리', on: '연구부', t: ['정기시험', '운영 관리'], bg: '#BD5702', key: '#16181D', ink: '#16181D', sub: '#5F6470', tint: '#F4F4F6', line: '#C6CAD3', soft: '#fff',
+    bgs: 'linear-gradient(#16843F calc((100% - max(33.33%,min(232px,59%)))/2),#5B5BD6 0 calc(100% - max(33.33%,min(232px,59%))),#BD5702 0)',
+    i: box + '<g fill="none" stroke="#DFE3E9" stroke-width="5.4" stroke-linecap="round"><path d="M8.6 8.1v1M23.4 8.1v1M8.6 15.5v1M16 15.5v1M16 22.9v1M23.4 22.9v1"/><path d="M16 8.1v1" stroke="#16843F"/><path d="M23.4 15.5v1" stroke="#5B5BD6"/><path d="M8.6 22.9v1" stroke="#BD5702"/></g>' },
   'eval-notice': { s: '평가 가정통신문', on: '연구부', t: ['평가', '가정통신문'], bg: '#C6F24E', fg: '#20270F', key: '#20270F', ink: '#20270F', sub: '#5C6447', tint: '#F7FBE8', line: '#C2D582', soft: '#47551B',
     i: '<rect width="32" height="32" rx="8" fill="#20270F"/><rect x="8" y="9" width="16" height="2.600" rx="1.300" fill="#fff"/><rect x="8" y="14.500" width="11" height="2.600" rx="1.300" fill="#fff" opacity=".6"/><path d="M7 20.500h19l-1.600 5.500H8.600z" fill="#C6F24E"/>' },
   'home': { t: ['바로가기'], all: 1, bg: '#fff', fg: '#16181D', key: '#16181D', ink: '#16181D', sub: '#5F6470', tint: '#F4F4F6', line: '#C6CAD3', soft: '#5F6470',
@@ -102,7 +104,7 @@ function css() {
   return ':host{all:initial!important;position:fixed!important;inset:0!important;z-index:2147483000!important;display:block!important;overflow:auto!important;background:#fff!important}'
   + '*{box-sizing:border-box}.w,.w *{font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}'
   + '.w{min-height:100%;display:flex;color:' + A.ink + ';font-size:16px;line-height:1.5;word-break:keep-all;-webkit-text-size-adjust:100%}'
-  + '.l{flex:1 1 42%;max-width:640px;padding:48px 52px;background:' + A.bg + ';color:' + (A.fg || '#fff') + ';display:flex;flex-direction:column;justify-content:space-between;gap:28px}'
+  + '.l{flex:1 1 42%;max-width:640px;padding:48px 52px;background:' + A.bg + (A.bgs ? ';background-image:' + A.bgs : '') + ';color:' + (A.fg || '#fff') + ';display:flex;flex-direction:column;justify-content:space-between;gap:28px}'
   + '.l h1{margin:0;font-size:' + (A.t.length > 2 ? 38 : 46) + 'px;line-height:1.28;font-weight:700;letter-spacing:-.025em}.l p{margin:14px 0 0;font-size:17px;color:' + A.soft + '}'
   + '.r{flex:1.4 1 58%;padding:40px 24px;display:flex;align-items:center;justify-content:center}form{width:100%;max-width:480px;margin:0}'
   + '.b{padding:40px 40px 36px;background:' + A.tint + ';border-radius:28px}'
