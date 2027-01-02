@@ -40,7 +40,7 @@ var APPS = {
     i: box + '<path d="m9 16.500 5 5 9.500-11" fill="none" stroke="#446867" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/>' },
   'sunshine': { s: '친목회', on: '교사 연구부 직원', t: ['보문고 친목회'], bg: '#2E70BE', key: '#2E70BE', ink: '#1C2A3A', sub: '#52647A', tint: '#EFF5FB', line: '#B5CCE6', soft: '#E6F0FB',
     i: box + '<path d="M7 11.500h18V23a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 7 23z" fill="#9CC3EA"/><path d="m7 11.500 9 6.500 9-6.500a1.500 1.500 0 0 0-1.500-1.500h-15A1.500 1.500 0 0 0 7 11.500z" fill="#2E70BE"/>' },
-  'exam': { s: '정기시험', on: '연구부', t: ['정기시험', '운영 관리'], bg: '#2B3648', key: '#2B3648', ink: '#1C2431', sub: '#566072', tint: '#F1F3F6', line: '#BFC7D3', soft: '#DEE3EB',
+  'exam': { s: '정기시험 운영 관리', on: '연구부', t: ['정기시험', '운영 관리'], bg: '#2B3648', key: '#2B3648', ink: '#1C2431', sub: '#566072', tint: '#F1F3F6', line: '#BFC7D3', soft: '#DEE3EB',
     i: box + '<path d="M7.200 12.500h6.300v7H7.200zM18.500 7.500h6.300v6.300h-6.300zM18.500 18.200h6.300v6.300h-6.300zM13.500 16H16M18.500 10.700H16v10.600h2.500" fill="none" stroke="#2B3648" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"/>' },
   'eval-notice': { s: '평가 가정통신문', on: '연구부', t: ['평가', '가정통신문'], bg: '#C6F24E', fg: '#20270F', key: '#20270F', ink: '#20270F', sub: '#5C6447', tint: '#F7FBE8', line: '#C2D582', soft: '#47551B',
     i: '<rect width="32" height="32" rx="8" fill="#20270F"/><rect x="8" y="9" width="16" height="2.600" rx="1.300" fill="#fff"/><rect x="8" y="14.500" width="11" height="2.600" rx="1.300" fill="#fff" opacity=".6"/><path d="M7 20.500h19l-1.600 5.500H8.600z" fill="#C6F24E"/>' },
