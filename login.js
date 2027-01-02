@@ -282,22 +282,23 @@ function logout(all) {
   return ask({ action: 'logoutAll', token: d.t }).then(end, function (x) { if (x.code === 'login') return end(); throw x; });
 }
 
-/** 이름 버튼을 누르면 나오는 작은 메뉴: 핀번호 바꾸기, 로그아웃, 모든 컴퓨터에서 로그아웃 */
+/** 이름 버튼을 누르면 나오는 작은 메뉴: 바로가기로 이동, 핀번호 바꾸기, 로그아웃, 모든 컴퓨터에서 로그아웃 */
 function menu(btn) {
   var old = document.getElementById('bomun-menu'); if (old) { old.remove(); return; }
   var h = document.createElement('div'), b = btn.getBoundingClientRect(), s = h.attachShadow({ mode: 'open' }); h.id = 'bomun-menu';
   var W = document.documentElement.clientWidth, x = Math.max(8, Math.min(b.right - 264, W - 272));
-  s.innerHTML = '<style>:host{all:initial!important;position:fixed!important;z-index:2147482000!important;top:' + Math.round(b.bottom + 8) + 'px!important;left:' + Math.round(x) + 'px!important}div{width:264px;box-sizing:border-box;padding:8px;background:#fff;border:1px solid #D6DCE6;border-radius:14px;box-shadow:0 12px 32px rgba(23,32,51,.16);font-family:Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}button{display:block;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:#172033;font:500 16px Pretendard,"Malgun Gothic",sans-serif;text-align:left;cursor:pointer}button:hover,button:focus-visible{background:' + A.tint + ';outline:0}button:disabled{color:#5F6A7E}p{margin:4px 0 0;padding:10px 12px 6px;border-top:1px solid #E4E8EF;font-size:14px;line-height:1.55;color:#515C70}</style>'
-    + '<div><button id="p">핀번호 바꾸기</button><button id="o">로그아웃</button><button id="a">모든 컴퓨터에서 로그아웃</button><p>로그아웃하면 다른 프로그램에서도 함께 로그아웃됩니다.</p></div>';
+  s.innerHTML = '<style>:host{all:initial!important;position:fixed!important;z-index:2147482000!important;top:' + Math.round(b.bottom + 8) + 'px!important;left:' + Math.round(x) + 'px!important}div{width:264px;box-sizing:border-box;padding:8px;background:#fff;border:1px solid #D6DCE6;border-radius:14px;box-shadow:0 12px 32px rgba(23,32,51,.16);font-family:Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}button,a{display:block;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:#172033;font:500 16px Pretendard,"Malgun Gothic",sans-serif;text-align:left;cursor:pointer}a{display:flex;align-items:center;box-sizing:border-box;text-decoration:none}button:hover,a:hover,button:focus-visible,a:focus-visible{background:' + A.tint + ';outline:0}button:disabled{color:#5F6A7E}p{margin:4px 0 0;padding:10px 12px 6px;border-top:1px solid #E4E8EF;font-size:14px;line-height:1.55;color:#515C70}</style>'
+    + '<div><a id="h" href="' + HOME.replace(/account\/$/, '') + '">바로가기로 이동</a><button id="p">핀번호 바꾸기</button><button id="o">로그아웃</button><button id="a">모든 컴퓨터에서 로그아웃</button><p>로그아웃하면 다른 프로그램에서도 함께 로그아웃됩니다.</p></div>';
   document.body.appendChild(h);
   function off() { h.remove(); removeEventListener('pointerdown', out, true); removeEventListener('keydown', key, true); removeEventListener('resize', off); }
   function out(e) { if (e.target !== h && !btn.contains(e.target)) off(); }
   function key(e) { if (e.key === 'Escape') { off(); btn.focus(); } }
   addEventListener('pointerdown', out, true); addEventListener('keydown', key, true); addEventListener('resize', off);
+  s.getElementById('h').onclick = function () { setTimeout(off); };
   s.getElementById('p').onclick = function () { off(); changePin(); };
   s.getElementById('o').onclick = function () { this.disabled = true; logout(); };
   s.getElementById('a').onclick = function () { var x = this; x.disabled = true; x.textContent = '로그아웃하는 중'; logout(true).catch(function (e) { x.disabled = false; x.textContent = e.message; }); };
-  s.getElementById('p').focus();
+  s.getElementById('h').focus();
 }
 
 /* 다른 탭에서 로그아웃하거나 로그인하면 이 탭도 맞춥니다. */
