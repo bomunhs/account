@@ -14,7 +14,9 @@ var HOME = (document.currentScript && document.currentScript.src || 'https://bom
    맨 앞 이름(예: 'grade')은 주소 bomunhs.github.io/grade 와 같게 영어 소문자로 적습니다.
    s 명단에 나오는 짧은 이름, on 사람을 추가할 때 처음부터 열어 줄 구분, t 로그인 화면의 큰 이름
    bg 왼쪽 색, key 버튼, ink 글자, sub 작은 글자, tint 판, line 밑줄, soft 왼쪽 작은 글자
-   fg 왼쪽 색이 밝을 때 그 위에 쓰는 큰 글자색(없으면 흰색) */
+   fg 왼쪽 색이 밝을 때 그 위에 쓰는 큰 글자색(없으면 흰색)
+   lead 교과팀장만 쓰는 프로그램. 명단에서 따로 켜지 않고 교과팀장으로 지정하면 켜집니다
+   all 로그인만 하면 누구나 쓰는 프로그램. 명단의 체크 칸에는 나오지 않습니다 */
 /* 교과. 교직원 명단에서 교과팀장을 고를 때 쓰고, 최성보와 교과협의록이 같은 이름을 씁니다. */
 var DEPTS = ['국어과', '수학과', '영어과', '사회과', '과학과', '예체능과', '생활교양과'];
 var box = '<rect width="32" height="32" rx="8" fill="#fff"/>';
@@ -31,12 +33,14 @@ var APPS = {
     i: box + '<path d="M8.500 10.500h15v13h-15zM8.500 15h15M13.500 15v8.500M18.500 15v8.500" fill="none" stroke="#6741C5" stroke-width="1.800" stroke-linejoin="round"/>' },
   'yeongubu': { s: '업무 절차', on: '연구부', t: ['교육연구부', '업무 절차'], bg: '#1F3F7A', key: '#1F3F7A', ink: '#1C2538', sub: '#545F78', tint: '#EFF2F8', line: '#B9C4DB', soft: '#D9E3F5',
     i: '<rect x="3" y="5" width="26" height="24" rx="5" fill="#fff"/><path d="M3 13v-3a5 5 0 0 1 5-5h16a5 5 0 0 1 5 5v3Z" fill="#C4622A"/><path d="M10 2.500v5M22 2.500v5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="m10.500 20.500 4 4 7.500-8" fill="none" stroke="#1F3F7A" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/>' },
-  'meeting': { s: '교과협의록', on: '교사 연구부', t: ['교과협의록'], bg: '#28529B', key: '#28529B', ink: '#1C2639', sub: '#55617B', tint: '#EFF3FA', line: '#B8C7E2', soft: '#DDE7F7',
+  'meeting': { s: '교과협의록', on: '', lead: 1, t: ['교과협의록'], bg: '#28529B', key: '#28529B', ink: '#1C2639', sub: '#55617B', tint: '#EFF3FA', line: '#B8C7E2', soft: '#DDE7F7',
     i: box + '<path d="M10 7h12v18H10z" fill="#28529B"/><path d="M13 13h6M13 17h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>' },
   'submission': { s: '서류 받기', on: '연구부', t: ['평가 서류 받기'], bg: '#446867', key: '#446867', ink: '#23302F', sub: '#566766', tint: '#EFF4F3', line: '#B8CBC9', soft: '#DFE9E8',
     i: box + '<path d="m9 16.500 5 5 9.500-11" fill="none" stroke="#446867" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/>' },
   'sunshine': { s: '친목회', on: '교사 연구부 직원', t: ['보문고 친목회'], bg: '#2E70BE', key: '#2E70BE', ink: '#1C2A3A', sub: '#52647A', tint: '#EFF5FB', line: '#B5CCE6', soft: '#E6F0FB',
     i: box + '<path d="M7 11.500h18V23a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 7 23z" fill="#9CC3EA"/><path d="m7 11.500 9 6.500 9-6.500a1.500 1.500 0 0 0-1.500-1.500h-15A1.500 1.500 0 0 0 7 11.500z" fill="#2E70BE"/>' },
+  'home': { t: ['바로가기'], all: 1, bg: '#fff', fg: '#16181D', key: '#16181D', ink: '#16181D', sub: '#5F6470', tint: '#F4F4F6', line: '#C6CAD3', soft: '#5F6470',
+    i: '<rect width="32" height="32" rx="8" fill="#16181D"/><path d="M11 21 21 11M13 11h8v8" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>' },
   'account': { t: ['교직원', '명단 관리'], bg: '#FFD400', key: '#332A00', ink: '#332A00', sub: '#6C6647', tint: '#FFF8D6', line: '#D9C25A', soft: '#5C4C00', fg: '#332A00', admin: 1,
     i: '<rect width="32" height="32" rx="8" fill="#332A00"/><circle cx="16" cy="12.500" r="4.500" fill="#FFD400"/><path d="M7.500 25a8.500 7 0 0 1 17 0z" fill="#FFD400"/>' }
 };
@@ -221,12 +225,13 @@ function stuck(title, text, btn, f, foot) {
   paint('<h2>' + esc(title) + '</h2><p class="d" style="margin-bottom:0">' + esc(text) + '</p><p class="m" id="m" role="alert"></p><div class="g">' + go(btn) + '</div>', foot);
   form(f); $('go').focus();
 }
-function may(u) { return A.admin ? u.admin : u.apps.indexOf(appId) >= 0; }
+function may(u) { return A.all ? true : A.admin ? u.admin : u.apps.indexOf(appId) >= 0 && (!A.lead || !!u.lead || u.admin); }
 
 function enter(d) {
   if (may(d.u)) { close(); return d.u; }
+  var lead = A.lead && !d.u.lead;
   return new Promise(function () {
-    stuck(A.admin ? '관리자만 열 수 있습니다' : '이 프로그램은 쓸 수 없습니다', d.u.name + (A.admin ? ' 선생님은 관리자로 지정되어 있지 않습니다.' : ' 선생님 아이디에는 이 프로그램이 열려 있지 않습니다. 필요하시면 교육연구부에 말씀해 주세요.'), '다른 아이디로 로그인', function () { return logout(); });
+    stuck(A.admin ? '관리자만 열 수 있습니다' : lead ? '교과팀장만 쓸 수 있습니다' : '이 프로그램은 쓸 수 없습니다', d.u.name + (A.admin ? ' 선생님은 관리자로 지정되어 있지 않습니다.' : lead ? ' 선생님은 교과팀장으로 지정되어 있지 않습니다. 교과팀장이시면 교육연구부에 말씀해 주세요.' : ' 선생님 아이디에는 이 프로그램이 열려 있지 않습니다. 필요하시면 교육연구부에 말씀해 주세요.'), '다른 아이디로 로그인', function () { return logout(); });
   });
 }
 function renew(d) { return ask({ action: 'pass', token: d.t, app: appId }).then(function (r) { return take(r, d); }); }

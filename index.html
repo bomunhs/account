@@ -50,7 +50,7 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1) brightness(
 .note{padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-radius:3px;background:var(--tint);line-height:1.6}
 .set{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px 0;align-items:center}.set>span{color:var(--sub)}.set .chips{gap:6px}.set select{width:100%;height:44px;padding:0;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:transparent;font-weight:600}
 .pg{border-top:2px solid var(--ink)}.pg button{width:100%;height:44px;padding:0;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-bottom:1px solid var(--hair);background:none;color:var(--sub);text-align:left}.pg button:hover{background:var(--tint)}.pg button[aria-checked=true]{color:var(--ink);font-weight:700}
-.pg i{flex:none;width:42px;height:24px;padding:3px;border-radius:12px;background:var(--offbg);transition:background .15s}.pg i::after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s,background .15s}.pg [aria-checked=true] i{background:var(--bg)}.pg [aria-checked=true] i::after{transform:translateX(18px);background:var(--ink)}
+.pg small{margin-left:8px;font-size:14px;font-weight:400;color:var(--sub)}.pg [aria-disabled=true]{cursor:default}.pg [aria-disabled=true]:hover{background:none}.pg i{flex:none;width:42px;height:24px;padding:3px;border-radius:12px;background:var(--offbg);transition:background .15s}.pg i::after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s,background .15s}.pg [aria-checked=true] i{background:var(--bg)}.pg [aria-checked=true] i::after{transform:translateX(18px);background:var(--ink)}
 .act{position:sticky;bottom:0;margin-top:auto;padding:12px 0 26px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;background:#fff}.act .solid{min-height:48px;padding:0 24px}
 .back{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;font-weight:600}.back:hover{text-decoration:underline;text-underline-offset:5px}.one .back{display:none}
 /* 여러 명 넣기, 첫 핀번호 */
@@ -75,7 +75,7 @@ dialog.by{width:min(1220px,calc(100vw - 40px));height:min(792px,calc(100vh - 40p
 .by nav{flex:none;width:246px;padding:28px 0 14px;overflow:auto;background:var(--tint)}.by nav h2{padding:0 26px 18px;font-size:24px;letter-spacing:-.03em}.by nav button{width:100%;height:48px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:transparent;font-weight:500;text-align:left;white-space:nowrap}.by nav button:hover{background:var(--hair)}.by nav button[aria-pressed=true]{background:var(--bg);font-weight:700}.by nav button:focus-visible{outline-offset:-3px}.by nav b{font-weight:700;font-variant-numeric:tabular-nums}.by nav .gap{margin-top:14px}
 .by section{flex:1;min-width:0;padding:28px 34px 26px;display:flex;flex-direction:column}.by header{display:flex;align-items:center;gap:8px 20px;min-height:44px}.by header h3{margin:0 auto 0 0;font-size:26px;line-height:1.25;font-weight:800;letter-spacing:-.04em}.by header .in{width:130px;height:40px;font-size:16px;font-weight:400}.by header .in::placeholder{color:var(--sub);opacity:1}.by .x{flex:none;width:40px;height:40px;padding:0;border:0;background:none}
 .by .chips{min-height:48px;margin-top:10px;color:var(--sub)}.by .chips button{height:40px;padding:0 14px;color:var(--ink)}.by .chips.seven button{padding:0 10px}
-.by .all{flex:1;min-height:0;margin:10px -4px 0;padding:4px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));align-content:start;gap:8px}.by .all button{min-width:0;height:40px;padding:0 2px;overflow:hidden;text-overflow:ellipsis;border:1px solid var(--hair);border-radius:3px;background:#fff;color:var(--sub);font-weight:500;white-space:nowrap}.by .all button:hover{border-color:var(--ink)}.by .all .lo{font-size:14px}.by .all button[aria-pressed=true]{border-color:var(--bg);background:var(--bg);color:var(--ink);font-weight:700}.by .all .dim{opacity:.25}
+.by .all.ro button{cursor:default}.by .all{flex:1;min-height:0;margin:10px -4px 0;padding:4px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));align-content:start;gap:8px}.by .all button{min-width:0;height:40px;padding:0 2px;overflow:hidden;text-overflow:ellipsis;border:1px solid var(--hair);border-radius:3px;background:#fff;color:var(--sub);font-weight:500;white-space:nowrap}.by .all button:hover{border-color:var(--ink)}.by .all .lo{font-size:14px}.by .all button[aria-pressed=true]{border-color:var(--bg);background:var(--bg);color:var(--ink);font-weight:700}.by .all .dim{opacity:.25}
 .by footer{padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px 14px}.by footer span{margin-right:auto;color:var(--sub)}.by footer button{min-height:48px;padding:0 24px}.by footer .solid{padding:0 30px}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;max-width:calc(100vw - 32px);padding:14px 22px;border-radius:3px;background:var(--ink);color:#fff;font-weight:500;box-shadow:0 12px 32px rgba(0,0,0,.28)}#toast:empty{display:none}
 #slips{display:none}
@@ -106,7 +106,7 @@ dialog{padding:24px 22px}dialog.by{width:100vw;height:100vh;height:100dvh;border
 <div id="app"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="slips" aria-hidden="true"></div>
-<script src="login.js?v=5"></script>
+<script src="login.js?v=6"></script>
 <script>
 (function () {
 'use strict';
@@ -117,6 +117,9 @@ PROGRAMS = PROGRAMS.filter(function (p) { return base('교사', p[0]); }).concat
 var KINDS = {}, GROUPS = ['연구부', '교사', '직원'];
 ['교사', '연구부', '직원'].forEach(function (k) { KINDS[k] = PROGRAMS.map(function (p) { return p[0]; }).filter(function (a) { return base(k, a); }); });
 function base(kind, a) { return L.apps[a].on.split(' ').indexOf(kind) >= 0; }
+// 교과팀장만 쓰는 프로그램(교과협의록). 따로 켜고 끄지 않고 교과팀장 지정을 따라갑니다.
+var LEADS = PROGRAMS.map(function (p) { return p[0]; }).filter(function (k) { return L.apps[k].lead; });
+function free(a) { return a.filter(function (k) { return LEADS.indexOf(k) < 0; }); }
 var app = document.getElementById('app');
 // sel 오른쪽에 보이는 선생님, item 항목별 설정에서 마지막으로 본 항목
 var me = null, ticket = '', people = [], edits = {}, sel = '', item = '', find = '', made = null, at = 0, pasted = '', guard = false, opt = null;
@@ -208,11 +211,14 @@ function rescue() {
 
 /* ───────── 교직원 명단: 왼쪽은 명패, 오른쪽은 고른 선생님 ───────── */
 function phone() { return matchMedia('(max-width:820px)').matches; }
-function now(p) { return Object.assign({}, p, edits[p.i]); }
+function now(p) {
+  var n = Object.assign({}, p, edits[p.i]);
+  n.apps = free(n.apps).concat(LEADS.filter(function (k) { return n.lead || (p.admin && p.apps.indexOf(k) >= 0); }));
+  return n;
+}
 function group(p) { var k = now(p).kind; return GROUPS.indexOf(k) >= 0 ? k : '교사'; }
 function live() { return people.filter(function (p) { return !p.stopped; }); }
-function keys() { return PROGRAMS.map(function (x) { return x[0]; }); }
-function flip(a, k) { return keys().filter(function (x) { return (x === k) !== (a.indexOf(x) >= 0); }); }
+function flip(a, k) { return a.indexOf(k) >= 0 ? a.filter(function (x) { return x !== k; }) : a.concat(k); }
 function when(t) { var d = new Date(t), y = new Date().getFullYear(); return (d.getFullYear() !== y ? d.getFullYear() + '년 ' : '') + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 로그인'; }
 function state(p) { return p.stopped ? '사용 중지' : p.locked ? '잠김' : p.temp ? '첫 핀번호 발급' : p.last ? when(p.last) : '아직 로그인 안 함'; }
 /* 이름 찾기. 글자를 치는 중에도 맞는 이름이 남도록 낱자로 풀어서 견줍니다. */
@@ -240,6 +246,7 @@ function roster() {
     if (b.id === 'shut') return history.back();
     if (b.id === 'save') return save();
     if (d.do) return act(d.do, p);
+    if (LEADS.indexOf(d.a) >= 0) return toast(josa(L.apps[d.a].s, '은', '는') + ' 위에서 교과팀장을 지정하면 켜집니다.');
     if (d.a) { edit(p, { apps: flip(now(p).apps, d.a) }); b.setAttribute('aria-checked', now(p).apps.indexOf(d.a) >= 0); }
     if (d.kd) { edit(p, { kind: d.kd }); each(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b); }); }
     plates(); head();
@@ -275,7 +282,7 @@ function panel() {
       : (p.locked ? '<div class="note">핀번호를 여러 번 틀려 잠겼습니다.<button class="solid" data-do="unlock" data-k="unlock">잠김 풀기</button></div>' : '')
         + '<div class="set"><span>구분</span><div class="chips">' + Object.keys(KINDS).map(function (k) { return '<button data-kd="' + k + '" data-k="k' + k + '" aria-pressed="' + (k === n.kind) + '">' + k + '</button>'; }).join('') + '</div>'
         + '<span>교과팀장</span><select data-lead="1" data-k="lead" aria-label="교과팀장"><option value="">맡지 않음</option>' + (n.lead && L.depts.indexOf(n.lead) < 0 ? [n.lead] : []).concat(L.depts).map(function (k) { return '<option value="' + esc(k) + '"' + (k === n.lead ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select></div>'
-        + '<div class="pg">' + PROGRAMS.map(function (x) { return '<button role="switch" data-a="' + x[0] + '" data-k="a' + x[0] + '" aria-checked="' + (n.apps.indexOf(x[0]) >= 0) + '">' + esc(x[1]) + '<i></i></button>'; }).join('') + '</div>')
+        + '<div class="pg">' + PROGRAMS.map(function (x) { var only = LEADS.indexOf(x[0]) >= 0; return '<button role="switch" data-a="' + x[0] + '" data-k="a' + x[0] + '" aria-checked="' + (n.apps.indexOf(x[0]) >= 0) + '"' + (only ? ' aria-disabled="true"' : '') + '>' + (only ? '<span>' + esc(x[1]) + '<small>교과팀장만</small></span>' : esc(x[1])) + '<i></i></button>'; }).join('') + '</div>')
     + '<div class="act"><button class="solid" id="save" data-k="save"></button>'
     + (p.stopped ? '<button class="solid" data-do="start" data-k="start">다시 사용</button><button class="lk g" data-do="remove" data-k="remove">삭제</button>'
       : '<button class="lk" data-do="pin" data-k="pin">핀번호 초기화</button><button class="lk g" data-do="stop" data-k="stop">사용 중지</button>') + '</div>');
@@ -286,7 +293,7 @@ function head() {
   b.disabled = !k.length; b.hidden = !!p && p.stopped && !k.length; b.textContent = k.length > 1 || (k.length && k[0] !== sel) ? '바꾼 ' + k.length + '명 저장' : '저장';
 }
 function edit(p, x) {
-  var d = Object.assign({}, edits[p.i], x), key = function (a) { return a.slice().sort().join(); };
+  var d = Object.assign({}, edits[p.i], x), key = function (a) { return free(a).sort().join(); };
   if (d.apps && key(d.apps) === key(p.apps)) delete d.apps;
   if (d.kind === p.kind) delete d.kind;
   if (d.lead === (p.lead || '')) delete d.lead;
@@ -296,12 +303,14 @@ function edit(p, x) {
 /* 교과팀장은 교과마다 한 분입니다. 새로 고르면 먼저 계시던 분은 빠집니다. */
 function leadTo(p, v) {
   var was = v ? people.filter(function (x) { return x.i !== p.i && !x.stopped && now(x).lead === v; }) : [];
-  edit(p, { lead: v }); was.forEach(function (x) { edit(x, { lead: '' }); }); plates(); head();
+  edit(p, { lead: v }); was.forEach(function (x) { edit(x, { lead: '' }); }); draw();
   if (was.length) toast(v + ' 교과팀장을 ' + was.map(function (x) { return now(x).name; }).join(', ') + ' 선생님에서 ' + now(p).name + ' 선생님으로 바꿉니다. 저장을 눌러야 적용됩니다.');
 }
 function store() {
-  var list = Object.keys(edits).map(function (i) { return Object.assign({ i: i }, edits[i]); });
-  return call('admin.save', { edits: list }).then(function () { edits = {}; toast(list.length + '명의 변경 내용을 저장했습니다.'); });
+  // 교과팀장 프로그램이 지정과 어긋나 있는 분도 함께 맞춥니다. 개수에는 세지 않습니다.
+  var n = Object.keys(edits).length, odd = function (p) { return LEADS.some(function (k) { return (p.apps.indexOf(k) >= 0) !== (now(p).apps.indexOf(k) >= 0); }); };
+  var list = people.filter(function (p) { return edits[p.i] || odd(p); }).map(function (p) { var d = Object.assign({ i: p.i }, edits[p.i]); if (d.apps || odd(p)) d.apps = now(p).apps; return d; });
+  return call('admin.save', { edits: list }).then(function () { edits = {}; toast(n + '명의 변경 내용을 저장했습니다.'); });
 }
 function save() { var b = $('save'); b.disabled = true; b.textContent = '저장하는 중'; store().then(draw, function (e) { head(); quiet(e); }); }
 function leave() {
@@ -343,7 +352,9 @@ function byItem() {
       .map(function (p) { return '<button data-k="' + p[0] + '"' + (p[0] === '*lead' ? ' class="gap"' : '') + ' aria-pressed="' + (p[0] === item) + '"><span>' + esc(p[1]) + '</span><b>' + p[2] + '</b></button>'; }).join(''));
     $('bt').textContent = x ? josa(x[1], '을', '를') + ' 쓰는 선생님 ' + l.filter(has).length + '명' : item === '*lead' ? '교과팀장' : '구분';
     $('bc').className = 'chips' + (item === '*lead' ? ' seven' : '');
-    redraw($('bc'), x ? chip('on', '교사 모두 켜기') + chip('off', '교사 모두 끄기') + '<span>이름을 누르면 켜지고 꺼집니다.</span>'
+    var only = LEADS.indexOf(item) >= 0; $('bl').classList.toggle('ro', only);
+    redraw($('bc'), only ? chip('lead', '교과팀장 지정하기') + '<span>교과팀장으로 지정한 분에게만 켜집니다.</span>'
+      : x ? chip('on', '교사 모두 켜기') + chip('off', '교사 모두 끄기') + '<span>이름을 누르면 켜지고 꺼집니다.</span>'
       : item === '*lead' ? L.depts.map(function (g) { var w = l.filter(function (p) { return now(p).lead === g; })[0]; return chip(g, g + (w ? ' ' + now(w).name : ''), g === dept); }).join('')
       : GROUPS.map(function (k) { return chip(k, k + ' ' + l.filter(function (p) { return group(p) === k; }).length + '명', k === move); }).join('') + '<span>이름을 누르면 ' + josa(move, '으로', '로') + ' 바뀝니다.</span>');
     redraw($('bl'), l.map(function (p) { var m = now(p).name; return '<button class="' + (m.length > 4 ? 'lo' : '') + (seek(word, m) < 0 ? ' dim' : '') + '" data-k="' + p.i + '" aria-pressed="' + has(p) + '">' + esc(m) + '</button>'; }).join(''));
@@ -365,6 +376,8 @@ function byItem() {
     if (in_ === 'bn') { item = k; $('bl').scrollTop = 0; }
     else if (in_ === 'bc' && item === '*lead') dept = k;
     else if (in_ === 'bc' && item === '*kind') move = k;
+    else if (in_ === 'bc' && k === 'lead') { item = '*lead'; $('bl').scrollTop = 0; }
+    else if (LEADS.indexOf(item) >= 0) return;
     else if (in_ === 'bc') live().forEach(function (q) { if (group(q) === '교사' && has(q) !== (k === 'on')) edit(q, { apps: flip(now(q).apps, item) }); });
     else if (in_ === 'bl') {
       p = one(k);
