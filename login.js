@@ -12,7 +12,8 @@ var HOME = (document.currentScript && document.currentScript.src || 'https://bom
 /* ★ 프로그램을 새로 만들면 이 표에 한 줄만 넣으면 됩니다. ★
    교직원 명단의 체크 칸과 로그인 화면이 저절로 생깁니다. 구글 서버는 고치지 않아도 됩니다.
    맨 앞 이름(예: 'grade')은 주소 bomunhs.github.io/grade 와 같게 영어 소문자로 적습니다.
-   s 명단에 나오는 짧은 이름, on 사람을 추가할 때 처음부터 열어 줄 구분, t 로그인 화면의 큰 이름
+   s 명단에 나오는 이름, t 로그인 화면의 큰 이름
+   on 선생님을 등록할 때 처음부터 켜 둘 구분. 교직원 명단의 [설정]에서 바꾼 뒤에는 그쪽을 따릅니다
    bg 왼쪽 색, key 버튼, ink 글자, sub 작은 글자, tint 판, line 밑줄, soft 왼쪽 작은 글자
    fg 왼쪽 색이 밝을 때 그 위에 쓰는 큰 글자색(없으면 흰색)
    lead 교과팀장만 쓰는 프로그램. 명단에서 따로 켜지 않고 교과팀장으로 지정하면 켜집니다
@@ -21,21 +22,21 @@ var HOME = (document.currentScript && document.currentScript.src || 'https://bom
 var DEPTS = ['국어과', '수학과', '영어과', '사회과', '과학과', '예체능과', '생활교양과'];
 var box = '<rect width="32" height="32" rx="8" fill="#fff"/>';
 var APPS = {
-  'grade': { s: '내신 조회', on: '교사 연구부', t: ['내신', '성적조회'], bg: '#047857', key: '#047857', ink: '#1C2B26', sub: '#566B63', tint: '#EEF6F2', line: '#B3D3C6', soft: '#DDF2EA',
+  'grade': { s: '내신 성적조회', on: '교사 연구부', t: ['내신', '성적조회'], bg: '#047857', key: '#047857', ink: '#1C2B26', sub: '#566B63', tint: '#EEF6F2', line: '#B3D3C6', soft: '#DDF2EA',
     i: box + '<path d="M8 21l5.500-5.500 4 3L24 10.500" fill="none" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' },
-  'mock': { s: '모의고사 조회', on: '교사 연구부', t: ['모의고사', '성적조회'], bg: '#1D4ED8', key: '#1D4ED8', ink: '#1B2540', sub: '#52607D', tint: '#EFF4FE', line: '#B4C7F0', soft: '#DCE7FD',
+  'mock': { s: '모의고사 성적조회', on: '교사 연구부', t: ['모의고사', '성적조회'], bg: '#1D4ED8', key: '#1D4ED8', ink: '#1B2540', sub: '#52607D', tint: '#EFF4FE', line: '#B4C7F0', soft: '#DCE7FD',
     i: box + '<path d="M9.500 23.500v-6M16 23.500v-14M22.500 23.500v-9.500" fill="none" stroke="#1D4ED8" stroke-width="3.400" stroke-linecap="round"/>' },
-  'grade-manager': { s: '성적관리', on: '', t: ['성적자료 관리'], bg: '#16756B', key: '#16756B', ink: '#1F2E2C', sub: '#566A67', tint: '#EEF5F4', line: '#B2D0CC', soft: '#DCEEEB',
+  'grade-manager': { s: '성적자료 관리', on: '', t: ['성적자료 관리'], bg: '#16756B', key: '#16756B', ink: '#1F2E2C', sub: '#566A67', tint: '#EEF5F4', line: '#B2D0CC', soft: '#DCEEEB',
     i: box + '<path d="m8 12 8-4 8 4-8 4-8-4Zm0 5.300 8 4 8-4M8 22l8 4 8-4" fill="none" stroke="#16756B" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/>' },
-  'achievement': { s: '최성보', on: '교사 연구부', t: ['최소 성취수준', '보장지도(추가학습)', '관리 시스템'], bg: '#1B2D4B', key: '#24508F', ink: '#1B2636', sub: '#54627A', tint: '#EFF3F9', line: '#B9C7DE', soft: '#C9D3E3',
+  'achievement': { s: '최성보 관리', on: '교사 연구부', t: ['최소 성취수준', '보장지도(추가학습)', '관리 시스템'], bg: '#1B2D4B', key: '#24508F', ink: '#1B2636', sub: '#54627A', tint: '#EFF3F9', line: '#B9C7DE', soft: '#C9D3E3',
     i: '<rect width="32" height="32" rx="8" fill="#F08C2E"/><path d="M9.400 10.800h13.200M9.400 16h8.500M9.400 21.200h4.700M18.400 20.900l2.400 2.400 4.300-4.700" fill="none" stroke="#1B2D4B" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/>' },
-  'afterschool': { s: '방과후', on: '', t: ['방과후학교', '운영 관리'], bg: '#6741C5', key: '#6741C5', ink: '#2B2639', sub: '#625B72', tint: '#F4F1FB', line: '#C6B9E6', soft: '#EAE3FA',
+  'afterschool': { s: '방과후학교 운영', on: '', t: ['방과후학교', '운영 관리'], bg: '#6741C5', key: '#6741C5', ink: '#2B2639', sub: '#625B72', tint: '#F4F1FB', line: '#C6B9E6', soft: '#EAE3FA',
     i: box + '<path d="M8.500 10.500h15v13h-15zM8.500 15h15M13.500 15v8.500M18.500 15v8.500" fill="none" stroke="#6741C5" stroke-width="1.800" stroke-linejoin="round"/>' },
-  'yeongubu': { s: '업무 절차', on: '연구부', t: ['교육연구부', '업무 절차'], bg: '#1F3F7A', key: '#1F3F7A', ink: '#1C2538', sub: '#545F78', tint: '#EFF2F8', line: '#B9C4DB', soft: '#D9E3F5',
+  'yeongubu': { s: '연구부 업무 절차', on: '연구부', t: ['교육연구부', '업무 절차'], bg: '#1F3F7A', key: '#1F3F7A', ink: '#1C2538', sub: '#545F78', tint: '#EFF2F8', line: '#B9C4DB', soft: '#D9E3F5',
     i: '<rect x="3" y="5" width="26" height="24" rx="5" fill="#fff"/><path d="M3 13v-3a5 5 0 0 1 5-5h16a5 5 0 0 1 5 5v3Z" fill="#C4622A"/><path d="M10 2.500v5M22 2.500v5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="m10.500 20.500 4 4 7.500-8" fill="none" stroke="#1F3F7A" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/>' },
   'meeting': { s: '교과협의록', on: '', lead: 1, t: ['교과협의록'], bg: '#28529B', key: '#28529B', ink: '#1C2639', sub: '#55617B', tint: '#EFF3FA', line: '#B8C7E2', soft: '#DDE7F7',
     i: box + '<path d="M10 7h12v18H10z" fill="#28529B"/><path d="M13 13h6M13 17h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>' },
-  'submission': { s: '서류 받기', on: '연구부', t: ['평가 서류 받기'], bg: '#446867', key: '#446867', ink: '#23302F', sub: '#566766', tint: '#EFF4F3', line: '#B8CBC9', soft: '#DFE9E8',
+  'submission': { s: '평가 서류 받기', on: '연구부', t: ['평가 서류 받기'], bg: '#446867', key: '#446867', ink: '#23302F', sub: '#566766', tint: '#EFF4F3', line: '#B8CBC9', soft: '#DFE9E8',
     i: box + '<path d="m9 16.500 5 5 9.500-11" fill="none" stroke="#446867" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/>' },
   'sunshine': { s: '친목회', on: '교사 연구부 직원', t: ['보문고 친목회'], bg: '#2E70BE', key: '#2E70BE', ink: '#1C2A3A', sub: '#52647A', tint: '#EFF5FB', line: '#B5CCE6', soft: '#E6F0FB',
     i: box + '<path d="M7 11.500h18V23a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 7 23z" fill="#9CC3EA"/><path d="m7 11.500 9 6.500 9-6.500a1.500 1.500 0 0 0-1.500-1.500h-15A1.500 1.500 0 0 0 7 11.500z" fill="#2E70BE"/>' },
